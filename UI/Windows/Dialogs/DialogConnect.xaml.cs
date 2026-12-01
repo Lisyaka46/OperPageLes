@@ -1,6 +1,6 @@
-﻿using OperPageLes.CORE.Network;
+﻿using LibraryIEL.CORE.Animation;
+using OperPageLes.CORE.Network;
 using OperPageLes.CORE.Struct;
-using OPLAPI.CORE.Animation;
 using OPLAPI.OIEL.UserElementsControl.Base;
 using System.Windows.Media;
 using OPRES = OperPageLes.Properties.Resources;
@@ -21,7 +21,7 @@ namespace OperPageLes.UI.Windows.Dialogs
             IELTextBoxPort.Text = string.Empty;
             TextBlockIndicatorConnect.Opacity = 0d;
             IELButtonCancel.Source = StructDirectoryResources.GetResourceBitmap(nameof(OPRES.Cross));
-            IELButtonCancel.OnActivateMouseLeft += (sender, e) =>
+            IELButtonCancel.BasicActivate += (sender, e) =>
             {
                 Close();
             };
@@ -37,7 +37,7 @@ namespace OperPageLes.UI.Windows.Dialogs
             IELComplete.Text = "Подключиться";
             IELTextBoxPort.Text = "[PORT]";
             IELTextBoxPort.IsEnabled = false;
-            IELComplete.OnActivateMouseLeft += async (sender, e) =>
+            IELComplete.BasicActivate += async (sender, e) =>
             {
                 IELComplete.IsEnabled = false;
                 IELTextBoxIP.IsEnabled = false;
@@ -48,8 +48,8 @@ namespace OperPageLes.UI.Windows.Dialogs
                     {
                         Result = new();
                         TextBlockIndicatorConnect.Text = "Идёт попытка подключения...";
-                        if (ManagerAnimation != null)
-                            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, TextBlockIndicatorConnect, OpacityProperty,
+                        if (ManagerAnimation.IsEnabled)
+                            ManagerAnimation.AnimateTakingZeroTo(TextBlockIndicatorConnect, OpacityProperty,
                                 1d, TimeSpan.FromMilliseconds(400d));
                         else
                             TextBlockIndicatorConnect.Opacity = 1d;

@@ -1,8 +1,5 @@
-﻿using IEL.CORE.Enums;
-using IEL.UserElementsControl;
-using Interpreter.Interfaces;
+﻿using LibraryIEL.UserElementsControl;
 using OperPageLes.CORE;
-using OperPageLes.CORE.Enums.Theme;
 using OperPageLes.CORE.Struct;
 using OperPageLes.UI.Pages.Description;
 using OPLAPI.OIEL.UserElementsControl.Base;
@@ -98,7 +95,7 @@ namespace OperPageLes.Windows
             //App.CurrentApp.ActiveThemeApplication[PaletteEnum.PastelBlue].ConnectPalleteFromIELElement(IELButtonInfoParameter);
             #endregion
 
-            IELButtonAlias.IsEnabled = App.CurrentApp.Interpreter.AliasesCount > 0;
+            IELButtonAlias.IsEnabled = false;//App.CurrentApp.Interpreter.AliasesCount > 0;
             IELButtonSearchCommand.Source = StructDirectoryResources.GetResourceBitmap(nameof(OPRES.Search));
 
             IELMessageInfo.Opacity = 0d;
@@ -108,7 +105,7 @@ namespace OperPageLes.Windows
             DescriptionAlias.ChangeStateSelectCommand += SetStateManipulateInformation;
             SetStateManipulateInformation(false);
 
-            IELButtonCloneTextCommand.OnActivateMouseLeft += (sender, e) =>
+            IELButtonCloneTextCommand.BasicActivate += (sender, e) =>
             {
                 string? Text;
                 if (StateDiscription == ActivateStateDiscription.ConsoleCommand) Text = DescriptionConsole.GetCommandText();
@@ -117,7 +114,7 @@ namespace OperPageLes.Windows
                 System.Windows.Clipboard.SetText(Text ?? string.Empty);
             };
 
-            IELButtonBack.OnActivateMouseLeft += (sender, e) =>
+            IELButtonBack.BasicActivate += (sender, e) =>
             {
                 if (StateDiscription == ActivateStateDiscription.ConsoleCommand) DescriptionConsole.ClearInformationOnCommand();
                 else if (StateDiscription == ActivateStateDiscription.AliasCommand) DescriptionAlias.ClearInformationOnCommand();
@@ -127,40 +124,40 @@ namespace OperPageLes.Windows
             #region IELImageButtonClose
             //App.CurrentApp.ActiveThemeApplication[PaletteEnum.Red].ConnectPalleteFromIELElement(IELImageButtonClose);
             IELImageButtonClose.Source = StructDirectoryResources.GetResourceBitmap(nameof(OPRES.Cross));
-            IELImageButtonClose.OnActivateMouseLeft += (sender, e) =>
+            IELImageButtonClose.BasicActivate += (sender, e) =>
             {
                 Close();
             };
             #endregion
 
             #region IELButtonInfoParameter
-            IELButtonInfoParameter.Source = StructDirectoryResources.GetResourceBitmap(nameof(OPRES.LightBulb));
-            IELButtonInfoParameter.MouseEnter += (sender, e) =>
-            {
-                IELMessageInfo.UsingBorderInformation(IELButtonInfoParameter,
-                    "Символ \"~\" является пропускным символом, альтернативой \" \", для записи пропущенного символа в параметры нужно ввести \"~~\"\n\n" +
-                    "Символ \"%\" является специальным символом (Одинарный символ пропускается):\n" +
-                    "- Для записи \"%\" в параметры нужно ввести \"%%\"\n" +
-                    "- Для записи \",\" в параметры нужно ввести \"%,\"",
-                    OrientationPositionCursor.LeftDown);
-            };
-            IELButtonInfoParameter.MouseLeave += (sender, e) => IELMessageInfo.CloseBorderInformation();
+            //IELButtonInfoParameter.Source = StructDirectoryResources.GetResourceBitmap(nameof(OPRES.LightBulb));
+            //IELButtonInfoParameter.MouseEnter += (sender, e) =>
+            //{
+            //    IELMessageInfo.UsingBorderInformation(IELButtonInfoParameter,
+            //        "Символ \"~\" является пропускным символом, альтернативой \" \", для записи пропущенного символа в параметры нужно ввести \"~~\"\n\n" +
+            //        "Символ \"%\" является специальным символом (Одинарный символ пропускается):\n" +
+            //        "- Для записи \"%\" в параметры нужно ввести \"%%\"\n" +
+            //        "- Для записи \",\" в параметры нужно ввести \"%,\"",
+            //        OrientationPositionCursor.LeftDown);
+            //};
+            //IELButtonInfoParameter.MouseLeave += (sender, e) => IELMessageInfo.CloseBorderInformation();
             #endregion
 
             #region IELButtonConsole
-            IELButtonConsole.OnActivateMouseLeft += (sender, e) =>
+            IELButtonConsole.BasicActivate += (sender, e) =>
             {
                 StateDiscription = ActivateStateDiscription.ConsoleCommand;
                 SetStateManipulateInformation(DescriptionConsole.SelectCommand);
                 AnimateEnterPageButton(IELButtonConsole);
-                IELControllerDescription.NextElement(DescriptionConsole, false);
+                //IELControllerDescription.NextElement(DescriptionConsole, false);
 
                 Dispatcher.BeginInvoke(DispatcherPriority.Background, async () =>
                 {
                     if (VisualElementsInformations != null)
                         ClearVisualElementsManager();
-                    VisualElementsInformations = await App.CurrentApp.ExecuteVisualizateLoadingProcess(
-                        InitializeVisualElementDiscription([.. App.CurrentApp.Interpreter.Commands.Values], DescriptionConsole));
+                    //VisualElementsInformations = await App.CurrentApp.ExecuteVisualizateLoadingProcess(
+                    //    InitializeVisualElementDiscription([.. App.CurrentApp.Interpreter.Commands.Values], DescriptionConsole));
                     ScrollViewerElements.Content = VisualElementsInformations;
                     //App.CurrentApp.ManagerAnimation.DoubleAnimationType.AnimateEffect(VisualElementsInformations, OpacityProperty, 1d, TimeSpan.FromMilliseconds(300d));
                 });
@@ -168,19 +165,19 @@ namespace OperPageLes.Windows
             #endregion
 
             #region IELButtonAlias
-            IELButtonAlias.OnActivateMouseLeft += (sender, e) =>
+            IELButtonAlias.BasicActivate += (sender, e) =>
             {
                 StateDiscription = ActivateStateDiscription.AliasCommand;
                 SetStateManipulateInformation(DescriptionAlias.SelectCommand);
                 AnimateEnterPageButton(IELButtonAlias);
-                IELControllerDescription.NextElement(DescriptionAlias, true);
+                //IELControllerDescription.NextElement(DescriptionAlias, true);
 
                 Dispatcher.BeginInvoke(DispatcherPriority.Background, async () =>
                 {
                     if (VisualElementsInformations != null)
                         ClearVisualElementsManager();
-                    VisualElementsInformations = await App.CurrentApp.ExecuteVisualizateLoadingProcess(
-                        InitializeVisualElementDiscription([.. App.CurrentApp.Interpreter.Aliases.Values], DescriptionAlias));
+                    //VisualElementsInformations = await App.CurrentApp.ExecuteVisualizateLoadingProcess(
+                    //    InitializeVisualElementDiscription([.. App.CurrentApp.Interpreter.Aliases.Values], DescriptionAlias));
                     ScrollViewerElements.Content = VisualElementsInformations;
                     //App.CurrentApp.ManagerAnimation.DoubleAnimationType.AnimateEffect(VisualElementsInformations, OpacityProperty, 1d, TimeSpan.FromMilliseconds(300d));
                 });
@@ -188,31 +185,31 @@ namespace OperPageLes.Windows
             #endregion
 
             #region IELButtonSearchCommand
-            IELButtonSearchCommand.OnActivateMouseLeft += (sender, e) =>
+            IELButtonSearchCommand.BasicActivate += (sender, e) =>
             {
                 if (ScrollViewerElements.Content == null || IELInputSearchCommand.Text.Length == 0 ||
                     VisualElementsInformations == null) return;
-                ICommandOPER<IOPERCommandViewer>[] SearchCommands =
-                    [.. App.CurrentApp.Interpreter.CommandWhere((i) => i.Name.Contains(IELInputSearchCommand.Text))];
-                if (SearchCommands.Length > 0)
-                {
-                    SearchActivate = true;
-                    IELButtonText Button;
-                    IELButtonSearchCommand.SourceBackground.UsedState = true;
-                    for (int i = 0; i < VisualElementsInformations.Children.Count; i++)
-                    {
-                        Button = (IELButtonText)VisualElementsInformations.Children[i];
-                        bool SearchComplete = SearchCommands.Any((k) => k.Name.Equals(Button.Text));
+                //ICommandOPER<ICommandViewer>[] SearchCommands =
+                //    [.. App.CurrentApp.Interpreter.CommandWhere((i) => i.Name.Contains(IELInputSearchCommand.Text))];
+                //if (SearchCommands.Length > 0)
+                //{
+                //    SearchActivate = true;
+                //    IELButtonText Button;
+                //    IELButtonSearchCommand.SourceBackground.UsedState = true;
+                //    for (int i = 0; i < VisualElementsInformations.Children.Count; i++)
+                //    {
+                //        Button = (IELButtonText)VisualElementsInformations.Children[i];
+                //        bool SearchComplete = SearchCommands.Any((k) => k.Name.Equals(Button.Text));
 
-                        Button.IsEnabled = SearchComplete;
-                        //App.AnimationManager.DoubleAnimationType.AnimateEffect(Button, HeightProperty,
-                        //    SearchComplete ? Button.ActualHeight : 0d, TimeSpan.FromMilliseconds(300d));
-                        //App.CurrentApp.ManagerAnimation.DoubleAnimationType.AnimateEffect(Button, OpacityProperty,
-                        //    SearchComplete ? 1d : 0d, TimeSpan.FromMilliseconds(300d));
-                    }
-                }
+                //        Button.IsEnabled = SearchComplete;
+                //        //App.AnimationManager.DoubleAnimationType.AnimateEffect(Button, HeightProperty,
+                //        //    SearchComplete ? Button.ActualHeight : 0d, TimeSpan.FromMilliseconds(300d));
+                //        //App.CurrentApp.ManagerAnimation.DoubleAnimationType.AnimateEffect(Button, OpacityProperty,
+                //        //    SearchComplete ? 1d : 0d, TimeSpan.FromMilliseconds(300d));
+                //    }
+                //}
             };
-            IELButtonSearchCommand.OnActivateMouseRight += (sender, e) =>
+            IELButtonSearchCommand.AdditionalActivate += (sender, e) =>
             {
                 if (!SearchActivate || VisualElementsInformations == null) return;
                 Keyboard.ClearFocus();
@@ -267,40 +264,40 @@ namespace OperPageLes.Windows
         /// <param name="Elements">Массив элеменов подвергаемые к описанию</param>
         /// <param name="ElementDiscriptionPage">Страница с помощью которой будет описываться объект</param>
         /// <returns>Сетка с распределёнными объектами описания</returns>
-        private async Task<StackPanel> InitializeVisualElementDiscription<T>(T[] Elements, IDiscriptionPage<T> ElementDiscriptionPage)
-            where T : ICommandOPER<IOPERCommandViewer>
-        {
-            StackPanel StackPanelElements = new()
-            {
-                Opacity = 0d,
-                Orientation = System.Windows.Controls.Orientation.Vertical,
-                VerticalAlignment = VerticalAlignment.Top,
-            };
-            int i = 0;
-            foreach (T Element in Elements)
-            {
-                await Task.Run(() =>
-                {
-                    Dispatcher.Invoke(() =>
-                    {
-                        IELButtonText Button = GenerateCommandButton();
-                        Button.Opacity = 0d;
-                        //Button.Margin = GetElementMarginFromPositionIndex(i);
-                        Button.Text = Element.Name;
-                        Button.OnActivateMouseLeft += (sender, e) =>
-                        {
-                            ElementDiscriptionPage.UpdateInformation(Element);
-                            //App.AnimateDoubleEffect(DescriptionConsole, OpacityProperty, 1d, TimeSpan.FromMilliseconds(300d));
-                        };
-                        StackPanelElements.Children.Add(Button);
-                        //App.CurrentApp.ManagerAnimation.DoubleAnimationType.AnimateEffect(Button, OpacityProperty, 1d, TimeSpan.FromMilliseconds(500d));
-                    });
-                    Thread.Sleep(200);
-                    i++;
-                });
-            }
-            return StackPanelElements;
-        }
+        //private async Task<StackPanel> InitializeVisualElementDiscription<T>(T[] Elements, IDiscriptionPage<T> ElementDiscriptionPage)
+        //    where T : ICommandOPER<ICommandViewer>
+        //{
+        //    StackPanel StackPanelElements = new()
+        //    {
+        //        Opacity = 0d,
+        //        Orientation = System.Windows.Controls.Orientation.Vertical,
+        //        VerticalAlignment = VerticalAlignment.Top,
+        //    };
+        //    int i = 0;
+        //    foreach (T Element in Elements)
+        //    {
+        //        await Task.Run(() =>
+        //        {
+        //            Dispatcher.Invoke(() =>
+        //            {
+        //                IELButtonText Button = GenerateCommandButton();
+        //                Button.Opacity = 0d;
+        //                //Button.Margin = GetElementMarginFromPositionIndex(i);
+        //                Button.Text = Element.Name;
+        //                Button.BasicActivate += (sender, e) =>
+        //                {
+        //                    ElementDiscriptionPage.UpdateInformation(Element);
+        //                    //App.AnimateDoubleEffect(DescriptionConsole, OpacityProperty, 1d, TimeSpan.FromMilliseconds(300d));
+        //                };
+        //                StackPanelElements.Children.Add(Button);
+        //                //App.CurrentApp.ManagerAnimation.DoubleAnimationType.AnimateEffect(Button, OpacityProperty, 1d, TimeSpan.FromMilliseconds(500d));
+        //            });
+        //            Thread.Sleep(200);
+        //            i++;
+        //        });
+        //    }
+        //    return StackPanelElements;
+        //}
 
         /// <summary>
         /// Узнать позицию элемента по его позиционному индексу
@@ -347,7 +344,6 @@ namespace OperPageLes.Windows
                 Margin = new(3),
                 CornerRadius = new(10),
                 Padding = new(0, 5, 0, 5),
-                MarginViewBox = new(5, 10, 5, 10),
             };
             //App.CurrentApp.ActiveThemeApplication[PaletteEnum.Jade].ConnectPalleteFromIELElement(Element);
             System.Windows.Data.Binding binding = new()

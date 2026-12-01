@@ -1,9 +1,7 @@
-﻿using OperPageLes.CORE;
-using OPLAPI.CORE.Animation;
+﻿using LibraryIEL.CORE.Animation;
+using OperPageLes.CORE;
 using OPLAPI.OIEL.UserElementsControl.Base;
 using System.Windows;
-using System.Windows.Media;
-using System.Windows.Media.Animation;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 
@@ -53,18 +51,6 @@ namespace OperPageLes.UI.Windows.Dialogs
         #endregion
 
         #endregion
-        /// <summary>
-        /// Объект менеджера анимаций настроек OPL
-        /// </summary>
-        public override OPLAnimationManager? ManagerAnimation
-        {
-            get => base.ManagerAnimation;
-            set
-            {
-                base.ManagerAnimation = value;
-                VisualLoading.ManagerAnimation = value;
-            }
-        }
 
         /// <summary>
         /// Количество секунд потраченых на сохранение
@@ -117,7 +103,7 @@ namespace OperPageLes.UI.Windows.Dialogs
         internal async Task ActivateVisualManipulate(ActionManipulateData[] StageActions)
         {
             TextBlockHead.Text = TitleHead;
-            VisualLoading.OpenLoading();
+            VisualLoading.IsLoading = true;
             LineProgress.BeginAnimation(Line.X2Property, null);
             LineProgress.X2 = 3;
             Count = 1;
@@ -126,7 +112,7 @@ namespace OperPageLes.UI.Windows.Dialogs
             Show();
             Opacity = 0d;
             Focus();
-            OPLAnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, this, OpacityProperty,
+            ManagerAnimation.AnimateTakingZeroFromTo(this, OpacityProperty,
                 0d, 1d, TimeSpan.FromMilliseconds(1270d));
             for (int i = 0; i < StageActions.Length; i++)
             {
@@ -134,7 +120,7 @@ namespace OperPageLes.UI.Windows.Dialogs
                 await StageActions[i].InvokeActionSave(Dispatcher);
             }
             SetVisualStageAction(ExitMessage, 100d);
-            VisualLoading.CloseLoading();
+            VisualLoading.IsLoading = false;
             if (ActivateMoveWindow)
             {
                 TextBlockHead.Text = "!! ОТПУСТИ МЕНЯ !!";
@@ -142,7 +128,7 @@ namespace OperPageLes.UI.Windows.Dialogs
                     await Task.Delay(1000);
             }
             await Task.Delay(400);
-            OPLAnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, this, OpacityProperty,
+            ManagerAnimation.AnimateTakingZeroFromTo(this, OpacityProperty,
                 1d, 0d, TimeSpan.FromMilliseconds(570d));
             await Task.Delay(700);
             Opacity = 0d;
@@ -167,7 +153,7 @@ namespace OperPageLes.UI.Windows.Dialogs
         internal void SetVisualStageAction(string Text, double ValueIndicator)
         {
             TextBlockInfoSaving.Text = Text;
-            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, LineProgress, Line.X2Property,
+            ManagerAnimation.AnimateTakingZeroTo(LineProgress, Line.X2Property,
                 ValueIndicator / 100 * 438 + 3, TimeSpan.FromMilliseconds(400d));
             UpdateLayout();
         }

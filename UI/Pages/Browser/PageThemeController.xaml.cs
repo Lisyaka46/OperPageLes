@@ -1,21 +1,4 @@
-﻿using IEL.CORE.Enums;
-using IEL.UserElementsControl;
-using IEL.UserElementsControl.Base;
-using OperPageLes.CORE.Enums.Theme;
-using OperPageLes.CORE.Struct;
-using OperPageLes.UI.Pages.ActionPanel.PaletteWindow;
-using OperPageLes.UI.UserElementsControl.Theme;
-using OperPageLes.UI.Windows.Dialogs;
-using OPLAPI.CORE.Animation;
-using OPLAPI.CORE.Themes;
-using OPLAPI.OIEL.CORE.Browser;
-using System.IO;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Media;
-using System.Windows.Threading;
-using OPRES = OperPageLes.Properties.Resources;
-using WnColor = System.Windows.Media.Color;
+﻿using OPLAPI.OIEL.CORE.Browser;
 
 namespace OperPageLes.UI.Pages.Browser
 {
@@ -116,7 +99,7 @@ namespace OperPageLes.UI.Pages.Browser
 
 //            //IELButtonSaveTheme.Source = StructDirectoryResources.GetResourceBitmap(nameof(OPRES.Save));
 //            //IELButtonSaveTheme.IsEnabled = false;
-//            //IELButtonSaveTheme.OnActivateMouseLeft += (sender, e) =>
+//            //IELButtonSaveTheme.BasicActivate += (sender, e) =>
 //            //{
 //            //    if (ActiveManipulateTheme != null)
 //            //    {
@@ -164,7 +147,7 @@ namespace OperPageLes.UI.Pages.Browser
 //                ActivatePanelActionThemeSelect(DefaultPaletteElement, -1);
 //            };
 
-//            IELCreateNewTheme.OnActivateMouseLeft += (sender, e) =>
+//            IELCreateNewTheme.BasicActivate += (sender, e) =>
 //            {
 //                DialogGenerateTheme Dialog = new();
 //                Theme? ResultTheme = Dialog.ShowDialogCreateNewTheme([..ArrayInicializeFilesTheme]);
@@ -176,7 +159,7 @@ namespace OperPageLes.UI.Pages.Browser
 //                StackPanelThemes.Children.Add(button);
 //            };
 
-//            IELButtonBackViewTheme.OnActivateMouseLeft += (sender, e) =>
+//            IELButtonBackViewTheme.BasicActivate += (sender, e) =>
 //            {
 //                DiactivateSelectTheme();
 //            };
@@ -209,20 +192,20 @@ namespace OperPageLes.UI.Pages.Browser
 //            };
 
 //            #region PanelActionPagePalette
-//            PanelActionPagePalette.IELButtonExecuteTheme.OnActivateMouseLeft += (sender, e, Key) =>
+//            PanelActionPagePalette.IELButtonExecuteTheme.BasicActivate += (sender, e, Key) =>
 //            {
 //                ActivateThemeInApplicationFromSelectIndex(SelectIndexTheme);
 //                SourcePanelAction?.ClosePanelAction(PositionAnimActionPanel.CenterObject);
 //            };
 
-//            PanelActionPagePalette.IELButtonSelectTheme.OnActivateMouseLeft += (sender, e, Key) =>
+//            PanelActionPagePalette.IELButtonSelectTheme.BasicActivate += (sender, e, Key) =>
 //            {
 //                ActivateThemeFromFile(SelectIndexTheme);
 //                SelectIndexTheme = -1;
 //                SourcePanelAction?.ClosePanelAction(PositionAnimActionPanel.CenterObject);
 //            };
 
-//            PanelActionPagePalette.IELButtonDeleteTheme.OnActivateMouseLeft += (sender, e, Key) =>
+//            PanelActionPagePalette.IELButtonDeleteTheme.BasicActivate += (sender, e, Key) =>
 //            {
 //                string FileTheme = ArrayInicializeFilesTheme[SelectIndexTheme];
 //                MessageBoxResult Result = System.Windows.MessageBox.Show($"Вы точно хотите удалить файл темы?:\n{FileTheme}", "Подтверждение",
@@ -255,13 +238,13 @@ namespace OperPageLes.UI.Pages.Browser
 //        //
 //        private void DiactivateSelectTheme()
 //        {
-//            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, GridPaletteSpectrumViewer, OpacityProperty,
+//            ManagerAnimation.AnimateTakingZeroTo(GridPaletteSpectrumViewer, OpacityProperty,
 //                    0d, TimeSpan.FromMilliseconds(400d));
-//            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, GridWiewButtonQData, OpacityProperty,
+//            ManagerAnimation.AnimateTakingZeroTo(GridWiewButtonQData, OpacityProperty,
 //                0d, TimeSpan.FromMilliseconds(400d));
-//            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, GridQdataStatesColor, OpacityProperty,
+//            ManagerAnimation.AnimateTakingZeroTo(GridQdataStatesColor, OpacityProperty,
 //                0d, TimeSpan.FromMilliseconds(400d));
-//            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, TextBlockNamingNoSelectPalette, OpacityProperty,
+//            ManagerAnimation.AnimateTakingZeroTo(TextBlockNamingNoSelectPalette, OpacityProperty,
 //                0.4d, TimeSpan.FromMilliseconds(400d));
 //            BorderViewerQData.IsEnabled = false;
 //            GridPaletteSpectrumViewer.IsEnabled = false;
@@ -275,13 +258,13 @@ namespace OperPageLes.UI.Pages.Browser
 //            Dispatcher.BeginInvoke(DispatcherPriority.Background, async () =>
 //            {
 //                await App.CurrentApp.ExecuteVisualizateLoadingProcess(CreateAllPaletteButtons(StackPanelSpectrum));
-//                if (ManagerAnimation != null)
-//                    OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, StackPanelSpectrum, OpacityProperty, 1d, TimeSpan.FromMilliseconds(1000d));
+//                if (ManagerAnimation.IsEnabled)
+//                    ManagerAnimation.AnimateTakingZeroTo(StackPanelSpectrum, OpacityProperty, 1d, TimeSpan.FromMilliseconds(1000d));
 //                else
 //                    StackPanelSpectrum.Opacity = 1d;
 //                await App.CurrentApp.ExecuteVisualizateLoadingProcess(CreateAllThemeButtons());
-//                if (ManagerAnimation != null)
-//                    OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, ScrollViewerTheme, OpacityProperty, 1d, TimeSpan.FromMilliseconds(1000d));
+//                if (ManagerAnimation.IsEnabled)
+//                    ManagerAnimation.AnimateTakingZeroTo(ScrollViewerTheme, OpacityProperty, 1d, TimeSpan.FromMilliseconds(1000d));
 //                else
 //                    ScrollViewerTheme.Opacity = 1d;
 //            });
@@ -304,9 +287,9 @@ namespace OperPageLes.UI.Pages.Browser
 //                UpdateVisualPaletteSpectrumFromBorder(ref ActiveManipulateSpectrum);
 //            TextBlockNameSelectTheme.Text = ActiveManipulateTheme.Name;
 
-//            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, GridPaletteSpectrumViewer, OpacityProperty,
+//            ManagerAnimation.AnimateTakingZeroTo(GridPaletteSpectrumViewer, OpacityProperty,
 //                1d, TimeSpan.FromMilliseconds(1000d));
-//            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, TextBlockNamingNoSelectPalette, OpacityProperty,
+//            ManagerAnimation.AnimateTakingZeroTo(TextBlockNamingNoSelectPalette, OpacityProperty,
 //                0d, TimeSpan.FromMilliseconds(400d));
 //        }
 
@@ -386,16 +369,16 @@ namespace OperPageLes.UI.Pages.Browser
 //            {
 //				button = await Dispatcher.InvokeAsync(CreateButtonPaletteSpectrum);
 //                button.Text = Enum.GetName(ElementPalette) ?? "Имя не инициализировано";
-//				button.OnActivateMouseLeft += (sender, e) => {
+//				button.BasicActivate += (sender, e) => {
 //                    if (SourcePanelAction != null && SourcePanelAction.PanelActionActivate)
 //                        SourcePanelAction.ClosePanelAction(PositionAnimActionPanel.CenterObject);
 //                    IELExampleButtonPalette.Text = ((IELButtonText)sender).Text;
 //                    IndexActivateVisualizateSpectrum = Grid.GetRow((IELObjectBase)sender);
 //                    if (!BorderViewerQData.IsEnabled)
 //                    {
-//                        OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, GridWiewButtonQData, OpacityProperty,
+//                        ManagerAnimation.AnimateTakingZeroTo(GridWiewButtonQData, OpacityProperty,
 //                            1d, TimeSpan.FromMilliseconds(400d));
-//                        OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, GridQdataStatesColor, OpacityProperty,
+//                        ManagerAnimation.AnimateTakingZeroTo(GridQdataStatesColor, OpacityProperty,
 //                            1d, TimeSpan.FromMilliseconds(400d));
 //                    }
 //                    BorderViewerQData.IsEnabled = true;
@@ -504,11 +487,11 @@ namespace OperPageLes.UI.Pages.Browser
 //            TimeSpan span = TimeSpan.FromMilliseconds(400d);
 //            for (int i = 0; i < 4; i++)
 //            {
-//                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, DSUNE_ArrayBrush[i],
+//                ManagerAnimation.AnimateTakingZeroTo(DSUNE_ArrayBrush[i],
 //                    SolidColorBrush.ColorProperty, Source.BG.GetFromSpectrumColor((EnumDataSpectrum)i), span);
-//                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, DSUNE_ArrayBrush[i + 4],
+//                ManagerAnimation.AnimateTakingZeroTo(DSUNE_ArrayBrush[i + 4],
 //                    SolidColorBrush.ColorProperty, Source.BB.GetFromSpectrumColor((EnumDataSpectrum)i), span);
-//                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, DSUNE_ArrayBrush[i + 8],
+//                ManagerAnimation.AnimateTakingZeroTo(DSUNE_ArrayBrush[i + 8],
 //                    SolidColorBrush.ColorProperty, Source.FG.GetFromSpectrumColor((EnumDataSpectrum)i), span);
 //            }
 //        }

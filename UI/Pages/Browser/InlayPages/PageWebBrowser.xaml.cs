@@ -1,13 +1,7 @@
-﻿using CefSharp;
-using CefSharp.Wpf;
-using Microsoft.Win32;
-using OperPageLes.CORE.Struct;
+﻿using OperPageLes.CORE.Struct;
 using OPLAPI.OIEL.CORE.Browser;
-using OPLAPI.OIEL.UserElementsControl;
 using System.Diagnostics;
-using System.Windows.Controls;
 using System.Windows.Input;
-using System.Windows.Interop;
 using OPRES = OperPageLes.Properties.Resources;
 
 namespace OperPageLes.UI.Pages.Browser.InlayPages
@@ -36,11 +30,11 @@ namespace OperPageLes.UI.Pages.Browser.InlayPages
             App.LogWriteLine("Инициализация станицы веб-браузера");
 
             #region WebBrowserElement_Events
-            WebBrowserElement.GotFocus += (sender, e) =>
-            {
-                if (SourcePanelAction?.PanelActionActivate ?? false)
-                    SourcePanelAction.ClosePanelAction();
-            };
+            //WebBrowserElement.GotFocus += (sender, e) =>
+            //{
+            //    if (SourcePanelAction?.PanelActionActivate ?? false)
+            //        SourcePanelAction.ClosePanelAction();
+            //};
             //WebBrowserElement.
             //WebBrowserElement.KeyUp += (sender, e) =>
             //{
@@ -90,11 +84,11 @@ namespace OperPageLes.UI.Pages.Browser.InlayPages
                 }
                 ;
             };
-            IELButtonReloadPage.OnActivateMouseLeft += (sender, e) =>
+            IELButtonReloadPage.BasicActivate += (sender, e) =>
             {
                 //SourceBrowser.Reload();
             };
-            IELButtonUnopenPageSystemBrowser.OnActivateMouseLeft += (sender, e) =>
+            IELButtonUnopenPageSystemBrowser.BasicActivate += (sender, e) =>
             {
                 Process.Start(new ProcessStartInfo(WebBrowserElement.Address) { UseShellExecute = true });
             };

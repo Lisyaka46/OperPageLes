@@ -40,16 +40,16 @@ namespace OperPageLes.UI.Windows.Dialogs
             IELTextBoxDescription.Text = string.Empty;
 
             //HitInterpreter.ManagerAnimation = App.CurrentApp.ManagerAnimation;
-            HitInterpreter.Connect(App.CurrentApp.Interpreter, in IELTextBoxCommand.TextBoxMain);
-            HitInterpreter.Height = 0d;
-            HitInterpreter.Width = 0d;
+            //HitInterpreter.Connect(App.CurrentApp.Interpreter, in IELTextBoxCommand.TextBoxMain);
+            //HitInterpreter.Height = 0d;
+            //HitInterpreter.Width = 0d;
 
-            IELButtonCancel.OnActivateMouseLeft += (sender, e) =>
+            IELButtonCancel.BasicActivate += (sender, e) =>
             {
                 Cancel = true;
                 Close();
             };
-            IELButtonCreateLabel.OnActivateMouseLeft += (sender, e) =>
+            IELButtonCreateLabel.BasicActivate += (sender, e) =>
             {
                 Create();
             };
@@ -75,11 +75,11 @@ namespace OperPageLes.UI.Windows.Dialogs
                     case Key.Down:
                     case Key.Enter:
                         IELTextBoxDescription.Focus();
-                        HitInterpreter.ChangeVisualHintCommand(OPLHitInterpreter.HitStateEnum.Hidden);
+                        //HitInterpreter.ChangeVisualHintCommand(OPLHitInterpreter.HitStateEnum.Hidden);
                         break;
                     case Key.Up:
                         IELTextBoxNameLabel.Focus();
-                        HitInterpreter.ChangeVisualHintCommand(OPLHitInterpreter.HitStateEnum.Hidden);
+                        //HitInterpreter.ChangeVisualHintCommand(OPLHitInterpreter.HitStateEnum.Hidden);
                         break;
                     case Key.Escape:
                         Close();
@@ -95,7 +95,7 @@ namespace OperPageLes.UI.Windows.Dialogs
             };
             IELTextBoxCommand.LostFocus += (sender, e) =>
             {
-                HitInterpreter.ChangeVisualHintCommand(OPLHitInterpreter.HitStateEnum.Hidden);
+                //HitInterpreter.ChangeVisualHintCommand(OPLHitInterpreter.HitStateEnum.Hidden);
             };
             IELTextBoxCommand.GotFocus += (sender, e) =>
             {

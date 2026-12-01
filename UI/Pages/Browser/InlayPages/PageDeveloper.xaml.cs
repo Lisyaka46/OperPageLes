@@ -1,7 +1,7 @@
-﻿using OperPageLes.CORE.Struct;
+﻿using LibraryIEL.CORE.Animation;
+using OperPageLes.CORE.Struct;
 using OperPageLes.UI.UserElementsControl.Default;
 using OperPageLes.UI.Windows.DEV;
-using OPLAPI.CORE.Animation;
 using OPLAPI.OIEL.CORE.Browser;
 using System.Windows;
 using System.Windows.Controls;
@@ -11,7 +11,6 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Media.Media3D;
-using System.Windows.Threading;
 using DrColor = System.Drawing.Color;
 using OPRES = OperPageLes.Properties.Resources;
 using Point = System.Windows.Point;
@@ -37,25 +36,6 @@ namespace OperPageLes.UI.Pages.Browser.InlayPages
             }
         };
 
-        /// <summary>
-        /// Объект менеджера анимаций настроек OPL
-        /// </summary>
-        public override OPLAnimationManager? ManagerAnimation
-        {
-            get => base.ManagerAnimation;
-            set
-            {
-                base.ManagerAnimation = value;
-                Check.ManagerAnimation = value;
-                Reel1.ManagerAnimation = value;
-                Reel2.ManagerAnimation = value;
-                Reel3.ManagerAnimation = value;
-                Reel4.ManagerAnimation = value;
-                Reel5.ManagerAnimation = value;
-                Reel6.ManagerAnimation = value;
-            }
-        }
-
         public PageDeveloper()
         {
             InitializeComponent();
@@ -76,7 +56,7 @@ namespace OperPageLes.UI.Pages.Browser.InlayPages
             {
                 if (!Activate) return;
                 Activate = false;
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, myAngleRotation, AxisAngleRotation3D.AngleProperty,
+                ManagerAnimation.AnimateTakingZeroTo(myAngleRotation, AxisAngleRotation3D.AngleProperty,
                     0d, TimeSpan.FromMilliseconds(500d));
             };
             MyAnimatedObject.MouseMove += (sender, e) =>
@@ -97,7 +77,7 @@ namespace OperPageLes.UI.Pages.Browser.InlayPages
                 window.Show();
             };
 
-            IELButtonSpin.OnActivateMouseLeft += async (sender, e) => await SpinButton_Click(sender, e);
+            IELButtonSpin.BasicActivate += async (sender, e) => await SpinButton_Click(sender, e);
 
             AddSymbolsReel(Reel1);
             AddSymbolsReel(Reel2);

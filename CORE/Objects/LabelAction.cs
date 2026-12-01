@@ -1,17 +1,12 @@
-﻿using InterpreterCommand.Classes;
-using OPLAPI.OIEL.UserElementsControl;
+﻿using OperPageLes.CORE.Enums.Theme;
 using OperPageLes.CORE.Struct;
-using System.IO;
+using OPLAPI.CORE.Internet;
+using OPLAPI.CORE.Themes;
+using OPLAPI.OIEL.UserElementsControl;
 using System.Windows;
 using System.Windows.Interop;
-using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Threading;
-using Windows.Storage;
 using OPRES = OperPageLes.Properties.Resources;
-using OperPageLes.CORE.Enums.Theme;
-using OPLAPI.CORE.Themes;
-using OPLAPI.CORE.Internet;
 
 namespace OperPageLes.CORE.Objects
 {
@@ -66,7 +61,7 @@ namespace OperPageLes.CORE.Objects
         /// </summary>
         internal void LoadFaviconIcon()
         {
-            string[] Params = COMInterpreterBase.ReadParametersCommand(Label.Command);
+            string[] Params = [];// COMInterpreterBase.ReadParametersCommand(Label.Command);
             VisualELement.Dispatcher.Invoke(async () =>
             {
                 VisualELement.ActivateVisualMedia();
@@ -92,7 +87,7 @@ namespace OperPageLes.CORE.Objects
         /// <returns></returns>
         internal async Task Activate()
         {
-            await App.CurrentApp.Interpreter.ReadAndExecuteCommand(null, Label.Command, null, Interpreter.Classes.CommandLevel.LowLevel);
+            //await App.CurrentApp.Interpreter.ReadAndExecuteCommand(null, Label.Command, null, Interpreter.Classes.CommandLevel.LowLevel);
         }
 
         /// <summary>
@@ -116,7 +111,7 @@ namespace OperPageLes.CORE.Objects
                 VisualELement.Source = StructDirectoryResources.GetResourceBitmap(nameof(OPRES.Folder));
             else if (Label.Command.Contains("open_file"))
             {
-                string[] Param = COMInterpreterBase.ReadParametersCommand(Label.Command);
+                string[] Param = [];//COMInterpreterBase.ReadParametersCommand(Label.Command);
                 if (Param.Length > 0)
                 {
                     try

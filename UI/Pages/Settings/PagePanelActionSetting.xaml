@@ -4,8 +4,8 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
     xmlns:local="clr-namespace:OperPageLes.UI.Pages.Settings"
-    xmlns:GUI="clr-namespace:IEL.UserElementsControl;assembly=LibraryIEL"
-    xmlns:Classes="clr-namespace:IEL.CORE.Classes;assembly=LibraryIEL"
+    xmlns:GUI="clr-namespace:LibraryIEL.UserElementsControl;assembly=LibraryIEL"
+    xmlns:Classes="clr-namespace:LibraryIEL.CORE.Classes;assembly=LibraryIEL"
     x:Class="OperPageLes.UI.Pages.Settings.PagePanelActionSetting"
     mc:Ignorable="d" d:DesignWidth="600" MaxWidth="620"
     Title="PagePanelActionSetting">
@@ -75,9 +75,9 @@
                                                 <RowDefinition Height="Auto"/>
                                                 <RowDefinition/>
                                             </Grid.RowDefinitions>
-                                            <GUI:IELButtonTextKey x:Name="IELButtonDemo1" BorderThickness="2,2,2,2" CornerRadius="4,4,4,4" Text="Кнопка 1" VerticalAlignment="Center" FontFamily="{DynamicResource Bree CYR var}" FontSize="16" Height="40" Margin="5,2,5,2"/>
+                                            <!--<GUI:IELButtonTextKey x:Name="IELButtonDemo1" BorderThickness="2,2,2,2" CornerRadius="4,4,4,4" Text="Кнопка 1" VerticalAlignment="Center" FontFamily="{DynamicResource Bree CYR var}" FontSize="16" Height="40" Margin="5,2,5,2"/>
                                             <GUI:IELButtonTextKey x:Name="IELButtonDemo2" BorderThickness="2,2,2,2" CornerRadius="4,4,4,4" Text="Кнопка 2" VerticalAlignment="Center" FontFamily="{DynamicResource Bree CYR var}" Grid.Row="1" FontSize="16" Margin="5,2,5,2" Height="40"/>
-                                            <GUI:IELButtonTextKey x:Name="IELButtonDemo3" Margin="5,2,5,2" BorderThickness="2,2,2,2" CornerRadius="4,4,4,4" Text="Кнопка 3" VerticalAlignment="Center" FontFamily="{DynamicResource Bree CYR var}" Grid.Row="2" FontSize="16" Height="40"/>
+                                            <GUI:IELButtonTextKey x:Name="IELButtonDemo3" Margin="5,2,5,2" BorderThickness="2,2,2,2" CornerRadius="4,4,4,4" Text="Кнопка 3" VerticalAlignment="Center" FontFamily="{DynamicResource Bree CYR var}" Grid.Row="2" FontSize="16" Height="40"/>-->
                                         </Grid>
                                         <TextBlock x:Name="ViewActivateRightClick" Text="RIGHT" HorizontalAlignment="Right" VerticalAlignment="Bottom" Grid.Row="0" Grid.RowSpan="4" Panel.ZIndex="1" FontFamily="{DynamicResource RussianRail G Pro}" FontSize="14" FontWeight="Bold" Padding="5,2,5,2" Background="#FFADADAD">
                                             <TextBlock.OpacityMask>

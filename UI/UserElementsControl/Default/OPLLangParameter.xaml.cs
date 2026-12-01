@@ -1,4 +1,4 @@
-﻿using IEL.UserElementsControl.Base;
+﻿using LibraryIEL.UserElementsControl.Base;
 using LibraryIEL.CORE.Themes.Palettes;
 
 namespace OperPageLes.UI.UserElementsControl.Default
@@ -8,20 +8,20 @@ namespace OperPageLes.UI.UserElementsControl.Default
     /// </summary>
     public partial class OPLLangParameter : IELContainerBase
     {
-        #region Palette
-        /// <summary>
-        /// Объект палитры
-        /// </summary>
-        public override PaletteData Palette
-        {
-            get => base.Palette;
-            set
-            {
-                IELTextBoxLangValueTranslate.Palette = value;
-                base.Palette = value;
-            }
-        }
-        #endregion
+        //#region Palette
+        ///// <summary>
+        ///// Объект палитры
+        ///// </summary>
+        //public override PaletteData Palette
+        //{
+        //    get => base.Palette;
+        //    set
+        //    {
+        //        IELTextBoxLangValueTranslate.Palette = value;
+        //        base.Palette = value;
+        //    }
+        //}
+        //#endregion
 
         public OPLLangParameter()
         {

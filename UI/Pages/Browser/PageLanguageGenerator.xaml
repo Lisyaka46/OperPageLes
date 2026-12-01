@@ -3,8 +3,8 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:OPL="clr-namespace:OPLAPI.OIEL.UserElementsControl;assembly=OPLAPI"
-    xmlns:IEL="clr-namespace:IEL.UserElementsControl;assembly=LibraryIEL"
-    xmlns:Classes="clr-namespace:IEL.CORE.Classes;assembly=LibraryIEL"
+    xmlns:IEL="clr-namespace:LibraryIEL.UserElementsControl;assembly=LibraryIEL"
+    xmlns:Classes="clr-namespace:LibraryIEL.CORE.Classes;assembly=LibraryIEL"
     xmlns:Theme="clr-namespace:OperPageLes.UI.UserElementsControl.Theme"
     xmlns:Base="clr-namespace:OPLAPI.OIEL.CORE.Browser;assembly=OPLAPI"
     >

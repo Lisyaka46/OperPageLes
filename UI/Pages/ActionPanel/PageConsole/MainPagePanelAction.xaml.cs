@@ -18,7 +18,7 @@ namespace OperPageLes.UI.Pages.ActionPanel.PageConsole
             get => _CommandViewerSelect;
             set
             {
-                IELButtonDeleteCommandViewer.IsEnabled = value != null;
+                //IELButtonDeleteCommandViewer.IsEnabled = value != null;
                 _CommandViewerSelect = value;
             }
         }
@@ -30,7 +30,7 @@ namespace OperPageLes.UI.Pages.ActionPanel.PageConsole
             //App.CurrentApp.ActiveThemeApplication[PaletteEnum.PastelRed].ConnectPalleteFromIELElement(IELButtonDeleteAllCommandViewers);
             //App.CurrentApp.ActiveThemeApplication[PaletteEnum.Purple].ConnectPalleteFromIELElement(IELButtonCommandBuffer);
 
-            IELButtonDeleteCommandViewer.IsEnabled = false;
+            //IELButtonDeleteCommandViewer.IsEnabled = false;
         }
     }
 }

@@ -1,29 +1,13 @@
-﻿using IEL.CORE.Classes;
-using OPLAPI.CORE.Animation;
-using OPLAPI.CORE.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Text;
-using System.Windows;
+﻿using LibraryIEL.CORE.Animation;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Animation;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
-using Windows.Media.Playback;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace OperPageLes.UI.UserElementsControl.Default
 {
     /// <summary>
     /// Логика взаимодействия для OPLReel.xaml
     /// </summary>
-    public partial class OPLReel : System.Windows.Controls.UserControl, IOPLAnimate
+    public partial class OPLReel : System.Windows.Controls.UserControl
     {
         #region Parameters
 
@@ -55,11 +39,6 @@ namespace OperPageLes.UI.UserElementsControl.Default
         //#endregion
 
         #endregion
-
-        /// <summary>
-        /// Объект менеджера анимаций настроек OPL
-        /// </summary>
-        public OPLAnimationManager? ManagerAnimation { get; set; }
 
         /// <summary>
         /// Символы в столбце барабана
@@ -140,10 +119,10 @@ namespace OperPageLes.UI.UserElementsControl.Default
         /// <param name="MillisecondTime">Количество миллисекунд на анимацию</param>
         private void MoveNext(double MillisecondTime)
         {
-            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, Symbols[ActiveIndex], Canvas.TopProperty,
+            ManagerAnimation.AnimateTakingZeroTo(Symbols[ActiveIndex], Canvas.TopProperty,
                 -29d, TimeSpan.FromMilliseconds(MillisecondTime));
             ActiveIndex = ++ActiveIndex % Symbols.Count;
-            OPLAnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, Symbols[ActiveIndex], Canvas.TopProperty,
+            ManagerAnimation.AnimateTakingZeroFromTo(Symbols[ActiveIndex], Canvas.TopProperty,
                35d, 3d, TimeSpan.FromMilliseconds(MillisecondTime));
         }
 

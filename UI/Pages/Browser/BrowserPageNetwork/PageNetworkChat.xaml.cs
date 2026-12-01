@@ -1,13 +1,10 @@
-﻿using OperPageLes.CORE.Enums.Theme;
+﻿using LibraryIEL.CORE.Animation;
 using OperPageLes.CORE.Network;
 using OperPageLes.CORE.Struct;
-using OPLAPI.CORE.Animation;
 using OPLAPI.OIEL.CORE.Browser;
 using OPLAPI.OIEL.UserElementsControl.Network;
 using System.Windows;
 using System.Windows.Input;
-using System.Windows.Media.Animation;
-using System.Windows.Shapes;
 using Key = System.Windows.Input.Key;
 using OPRES = OperPageLes.Properties.Resources;
 
@@ -18,18 +15,6 @@ namespace OperPageLes.UI.Pages.Browser.BrowserPageNetwork
     /// </summary>
     public partial class PageNetworkChat : PageBrowser
     {
-        /// <summary>
-        /// Объект менеджера анимаций настроек OPL
-        /// </summary>
-        public override OPLAnimationManager? ManagerAnimation
-        {
-            get => base.ManagerAnimation;
-            set
-            {
-                base.ManagerAnimation = value;
-            }
-        }
-
         /// <summary>
         /// Объект отображаемый историю сообщений
         /// </summary>
@@ -46,7 +31,7 @@ namespace OperPageLes.UI.Pages.Browser.BrowserPageNetwork
             LineTextConnection.Opacity = 0d;
             BorderDropFile.Visibility = Visibility.Hidden;
 
-            IELButtonClip.OnActivateMouseLeft += (sender, e) =>
+            IELButtonClip.BasicActivate += (sender, e) =>
             {
                 if (SourceChat == null)
                     throw new Exception();
@@ -75,7 +60,7 @@ namespace OperPageLes.UI.Pages.Browser.BrowserPageNetwork
 
             DragEnter += (sender, e) =>
             {
-                OPLAnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, BorderDropFile, OpacityProperty,
+                ManagerAnimation.AnimateTakingZeroFromTo(BorderDropFile, OpacityProperty,
                     0d, 1d, TimeSpan.FromMilliseconds(500d));
                 BorderDropFile.Visibility = Visibility.Visible;
             };
@@ -93,7 +78,7 @@ namespace OperPageLes.UI.Pages.Browser.BrowserPageNetwork
                 BorderDropFile.Visibility = Visibility.Hidden;
             };
 
-            IELButtonGoSend.OnActivateMouseLeft += async (sender, e) =>
+            IELButtonGoSend.BasicActivate += async (sender, e) =>
             {
                 await GoSendData();
             };
@@ -141,7 +126,6 @@ namespace OperPageLes.UI.Pages.Browser.BrowserPageNetwork
                     CornerRadius = new(5),
                     Margin = new(5),
                     //PaletteElement = App.CurrentApp.ActiveThemeApplication[PaletteEnum.Tangerine],
-                    ManagerAnimation = ManagerAnimation,
                 };
                 ClipElement.MathSizeFile(Path);
                 ClipElement.SetExtractAssociatedIcon(Path, StructDirectoryResources.GetResourceBitmap(nameof(OPRES.IconMainApplication)));
@@ -150,14 +134,14 @@ namespace OperPageLes.UI.Pages.Browser.BrowserPageNetwork
                     ClipPathFiles.Remove(Path);
                     SourceChat.ClipFiles.Children.Remove(ClipElement);
                     if (SourceChat.ClipFiles.Children.Count == 0)
-                        OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, BorderClip, HeightProperty,
+                        ManagerAnimation.AnimateTakingZeroTo(BorderClip, HeightProperty,
                             0d, TimeSpan.FromMilliseconds(400d));
                 };
 
                 SourceChat.ClipFiles.Children.Add(ClipElement);
                 ClipElement.NumberIndex = (uint)SourceChat.ClipFiles.Children.Count;
                 if (BorderClip.Height == 0d)
-                    OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, BorderClip, HeightProperty,
+                    ManagerAnimation.AnimateTakingZeroTo(BorderClip, HeightProperty,
                         100d, TimeSpan.FromMilliseconds(400d));
             }
         }
@@ -171,7 +155,7 @@ namespace OperPageLes.UI.Pages.Browser.BrowserPageNetwork
             if ((IELTextBoxMessage.Text.Length == 0 && ClipPathFiles.Count == 0) || SourceChat == null) return;
             else
             {
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, BorderClip, HeightProperty,
+                ManagerAnimation.AnimateTakingZeroTo(BorderClip, HeightProperty,
                     0d, TimeSpan.FromMilliseconds(400d));
                 string Message = IELTextBoxMessage.Text;
                 string[] PathFiles = [..ClipPathFiles];

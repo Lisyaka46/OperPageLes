@@ -4,8 +4,8 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="clr-namespace:OperPageLes.UI.Windows.Dialogs"
     xmlns:Base="clr-namespace:OPLAPI.OIEL.UserElementsControl.Base;assembly=OPLAPI"
-    xmlns:IEL="clr-namespace:IEL.UserElementsControl;assembly=LibraryIEL"
-    xmlns:Classes="clr-namespace:IEL.CORE.Classes;assembly=LibraryIEL"
+    xmlns:IEL="clr-namespace:LibraryIEL.UserElementsControl;assembly=LibraryIEL"
+    xmlns:Classes="clr-namespace:LibraryIEL.CORE.Classes;assembly=LibraryIEL"
     x:Class="OperPageLes.UI.Windows.Dialogs.DialogInputProgramKey"
     Title="Ввод ключа доступа" Height="320" Width="565" ResizeMode="NoResize" WindowStartupLocation="CenterScreen" AllowsTransparency="True" RenderTransformOrigin="0.5,0.5">
     <Base:OPLWindowBase.Resources>

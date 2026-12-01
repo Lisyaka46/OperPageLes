@@ -1,41 +1,16 @@
-﻿using OperPageLes.CORE.Enums.Theme;
+﻿using LibraryIEL.CORE.Animation;
 using OperPageLes.UI.UserElementsControl.Default;
-using OPLAPI.CORE.Animation;
-using OPLAPI.CORE.Interfaces;
 using OPLAPI.CORE.Language;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace OperPageLes.UI.Pages.ActionPanel
 {
     /// <summary>
     /// Логика взаимодействия для PageLanguageController.xaml
     /// </summary>
-    public partial class PageLanguageController : Page, IOPLAnimate
+    public partial class PageLanguageController : Page
     {
-        private OPLAnimationManager? _ManagerAnimation;
-        /// <summary>
-        /// Объект менеджера анимаций настроек OPL
-        /// </summary>
-        public OPLAnimationManager? ManagerAnimation
-        {
-            get => _ManagerAnimation;
-            set
-            {
-                _ManagerAnimation = value;
-            }
-        }
-
         /// <summary>
         /// Визуальный массив данных языковых переводов
         /// </summary>
@@ -68,9 +43,9 @@ namespace OperPageLes.UI.Pages.ActionPanel
         internal async Task UpdateListLanguages()
         {
             LanguagesScrollController.IsEnabled = false;
-            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, TextBlockUpdateInfo, OpacityProperty,
+            ManagerAnimation.AnimateTakingZeroTo(TextBlockUpdateInfo, OpacityProperty,
                 1d, TimeSpan.FromMilliseconds(300d));
-            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, StackVisualLanguages, OpacityProperty,
+            ManagerAnimation.AnimateTakingZeroTo(StackVisualLanguages, OpacityProperty,
                 0d, TimeSpan.FromMilliseconds(500d));
             Lang.UpdateListLanguages();
             await Task.Delay(500);
@@ -94,9 +69,9 @@ namespace OperPageLes.UI.Pages.ActionPanel
             if (i < StackVisualLanguages.Children.Count)
                 StackVisualLanguages.Children.RemoveRange(i + 1, StackVisualLanguages.Children.Count - i);
             LanguagesScrollController.IsEnabled = true;
-            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, TextBlockUpdateInfo, OpacityProperty,
+            ManagerAnimation.AnimateTakingZeroTo(TextBlockUpdateInfo, OpacityProperty,
                 0d, TimeSpan.FromMilliseconds(300d));
-            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, StackVisualLanguages, OpacityProperty,
+            ManagerAnimation.AnimateTakingZeroTo(StackVisualLanguages, OpacityProperty,
                 1d, TimeSpan.FromMilliseconds(1100d));
         }
 
@@ -108,7 +83,6 @@ namespace OperPageLes.UI.Pages.ActionPanel
         {
             OPLLanguageButton NewButton = new()
             {
-                ManagerAnimation = ManagerAnimation,
                 DataContext = SourceInfo,
                 //Palette = App.CurrentApp.ActiveThemeApplication[PaletteEnum.PlumCrayola],
                 CornerRadius = new(6d),

@@ -1,39 +1,17 @@
-﻿using IEL.CORE.Classes;
-using IEL.UserElementsControl;
-using OperPageLes.CORE;
-using OperPageLes.CORE.Settings;
-using OperPageLes.UI.Pages.ActionPanel;
-using OPLAPI.CORE.Animation;
-using OPLAPI.CORE.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using LibraryIEL.CORE.Animation;
+using LibraryIEL.CORE.Classes;
+using LibraryIEL.UserElementsControl;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace OperPageLes.UI.Pages.Settings
 {
     /// <summary>
     /// Логика взаимодействия для PagePanelActionSetting.xaml
     /// </summary>
-    public partial class PagePanelActionSetting : Page, IOPLAnimate
+    public partial class PagePanelActionSetting : Page
     {
-        /// <summary>
-        /// Объект менеджера анимаций настроек OPL
-        /// </summary>
-        public OPLAnimationManager? ManagerAnimation { get; set; }
-
         /// <summary>
         /// Объект кнопки на котором выделен фокус изменения назначенной клавиши
         /// </summary>
@@ -71,7 +49,7 @@ namespace OperPageLes.UI.Pages.Settings
 
             #region CheckBoxKeyboardMode
             //IELButtonSetKeyKeboardMode.Text = IELKeyConverter.ConvertKeyToString(App.CurrentApp.SettingMainApplication.KEY_KeyboardModePanelAction);
-            IELButtonSetKeyKeboardMode.OnActivateMouseLeft += UsingSelectKeyValueSet;
+            IELButtonSetKeyKeboardMode.BasicActivate += UsingSelectKeyValueSet;
             //IELButtonSetKeyKeboardMode.KeyDown += (sender, e) =>
             //{
             //    if (!KeysNotValid.Any((i) => i == e.Key))
@@ -83,19 +61,19 @@ namespace OperPageLes.UI.Pages.Settings
             //};
             CheckBoxKeyboardMode.Checked += (sender, e) =>
             {
-                IELButtonDemo1.IsVisibleKeyActivate = true;
-                IELButtonDemo2.IsVisibleKeyActivate = true;
-                IELButtonDemo3.IsVisibleKeyActivate = true;
+                //IELButtonDemo1.IsVisibleKeyActivate = true;
+                //IELButtonDemo2.IsVisibleKeyActivate = true;
+                //IELButtonDemo3.IsVisibleKeyActivate = true;
                 if (CheckBoxKeyboardRightClick.IsChecked ?? false)
-                    OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, ViewActivateRightClick, OpacityProperty,
+                    ManagerAnimation.AnimateTakingZeroTo(ViewActivateRightClick, OpacityProperty,
                         0.7d, TimeSpan.FromMilliseconds(500d));
             };
             CheckBoxKeyboardMode.Unchecked += (sender, e) =>
             {
-                IELButtonDemo1.IsVisibleKeyActivate = false;
-                IELButtonDemo2.IsVisibleKeyActivate = false;
-                IELButtonDemo3.IsVisibleKeyActivate = false;
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, ViewActivateRightClick, OpacityProperty,
+                //IELButtonDemo1.IsVisibleKeyActivate = false;
+                //IELButtonDemo2.IsVisibleKeyActivate = false;
+                //IELButtonDemo3.IsVisibleKeyActivate = false;
+                ManagerAnimation.AnimateTakingZeroTo(ViewActivateRightClick, OpacityProperty,
                     0d, TimeSpan.FromMilliseconds(500d));
             };
             #endregion
@@ -103,7 +81,7 @@ namespace OperPageLes.UI.Pages.Settings
             #region CheckBoxKeyboardRightClick
             ViewActivateRightClick.Opacity = 0d;
             //IELButtonSetKeyKeboardRightClick.Text = IELKeyConverter.ConvertKeyToString(App.CurrentApp.SettingMainApplication.KEY_PanelActionRightClick);
-            IELButtonSetKeyKeboardRightClick.OnActivateMouseLeft += UsingSelectKeyValueSet;
+            IELButtonSetKeyKeboardRightClick.BasicActivate += UsingSelectKeyValueSet;
             //IELButtonSetKeyKeboardRightClick.KeyDown += (sender, e) =>
             //{
             //    if (!KeysNotValid.Any((i) => i == e.Key))
@@ -116,20 +94,20 @@ namespace OperPageLes.UI.Pages.Settings
             CheckBoxKeyboardRightClick.Checked += (sender, e) =>
             {
                 if (CheckBoxKeyboardMode.IsChecked ?? false)
-                    OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, ViewActivateRightClick, OpacityProperty,
+                    ManagerAnimation.AnimateTakingZeroTo(ViewActivateRightClick, OpacityProperty,
                         0.7d, TimeSpan.FromMilliseconds(500d));
             };
             CheckBoxKeyboardRightClick.Unchecked += (sender, e) =>
             {
                 if (CheckBoxKeyboardMode.IsChecked ?? false)
-                    OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, ViewActivateRightClick, OpacityProperty,
+                    ManagerAnimation.AnimateTakingZeroTo(ViewActivateRightClick, OpacityProperty,
                         0d, TimeSpan.FromMilliseconds(500d));
             };
             #endregion
 
             #region CheckBoxKeyboardClosePanelAction
             //IELButtonSetKeyKeboardClosePanelAction.Text = IELKeyConverter.ConvertKeyToString(App.CurrentApp.SettingMainApplication.KEY_PanelActionClose);
-            IELButtonSetKeyKeboardClosePanelAction.OnActivateMouseLeft += UsingSelectKeyValueSet;
+            IELButtonSetKeyKeboardClosePanelAction.BasicActivate += UsingSelectKeyValueSet;
             //IELButtonSetKeyKeboardClosePanelAction.KeyDown += (sender, e) =>
             //{
             //    if (!KeysNotValid.Any((i) => i == e.Key))
@@ -141,13 +119,13 @@ namespace OperPageLes.UI.Pages.Settings
             //};
             CheckBoxKeyboardClosePanelAction.Checked += (sender, e) =>
             {
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, PanelActionDemo, WidthProperty, 0d, TimeSpan.FromMilliseconds(500d));
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, PanelActionDemo, HeightProperty, 0d, TimeSpan.FromMilliseconds(500d));
+                ManagerAnimation.AnimateTakingZeroTo(PanelActionDemo, WidthProperty, 0d, TimeSpan.FromMilliseconds(500d));
+                ManagerAnimation.AnimateTakingZeroTo(PanelActionDemo, HeightProperty, 0d, TimeSpan.FromMilliseconds(500d));
             };
             CheckBoxKeyboardClosePanelAction.Unchecked += (sender, e) =>
             {
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, PanelActionDemo, WidthProperty, 200d, TimeSpan.FromMilliseconds(500d));
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, PanelActionDemo, HeightProperty, 150d, TimeSpan.FromMilliseconds(500d));
+                ManagerAnimation.AnimateTakingZeroTo(PanelActionDemo, WidthProperty, 200d, TimeSpan.FromMilliseconds(500d));
+                ManagerAnimation.AnimateTakingZeroTo(PanelActionDemo, HeightProperty, 150d, TimeSpan.FromMilliseconds(500d));
             };
             #endregion
         }

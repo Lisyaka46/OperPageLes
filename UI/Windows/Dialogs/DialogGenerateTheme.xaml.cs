@@ -26,7 +26,7 @@ namespace OperPageLes.UI.Windows.Dialogs
         //                break;
         //        }
         //    };
-        //    IELButtonDefaultTheme.OnActivateMouseLeft += (sender, e) =>
+        //    IELButtonDefaultTheme.BasicActivate += (sender, e) =>
         //    {
         //        ComboBoxThemeSourceCreating.SelectedIndex = -1;
         //        IELButtonDefaultTheme.SourceBackground.SetUsedState(true);
@@ -51,7 +51,7 @@ namespace OperPageLes.UI.Windows.Dialogs
         //        ComboBoxThemeSourceCreating.IsEnabled = false;
         //    ComboBoxThemeSourceCreating.SelectedIndex = -1;
         //    IELButtonDefaultTheme.SourceBackground.SetUsedState(true);
-        //    IELButtonCreateTheme.OnActivateMouseLeft += async (sender, e) =>
+        //    IELButtonCreateTheme.BasicActivate += async (sender, e) =>
         //    {
         //        string Path = StructDirectoryResources.DirectoryThemeApplication + $"/{IELTextBoxNameTheme.Text}.qd";
         //        if (IELTextBoxNameTheme.Text.Length == 0 || File.Exists(Path))
@@ -70,7 +70,7 @@ namespace OperPageLes.UI.Windows.Dialogs
         //        VisualLoading.CloseLoading();
         //        Close();
         //    };
-        //    IELButtonCancel.OnActivateMouseLeft += (sender, e) =>
+        //    IELButtonCancel.BasicActivate += (sender, e) =>
         //    {
         //        Close();
         //    };

@@ -1,6 +1,4 @@
 ﻿using OperPageLes.CORE.Struct;
-using OPLAPI.CORE.Animation;
-using OPLAPI.CORE.Interfaces;
 using OPLAPI.OIEL.CORE.Network;
 using OPLAPI.OIEL.UserElementsControl.Network;
 using System.Net.Sockets;
@@ -10,7 +8,7 @@ using OPRES = OperPageLes.Properties.Resources;
 
 namespace OperPageLes.CORE.Network
 {
-    internal class Chat : IDisposable, IOPLAnimate
+    internal class Chat : IDisposable
     {
         /// <summary>
         /// Клиент с которым осуществляется передача данных информации об передаваемом сообщении
@@ -71,11 +69,6 @@ namespace OperPageLes.CORE.Network
         /// Aсинхронный процесс принятия файлов
         /// </summary>
         private TaskReceiveFiles ReceiveFiles;
-
-        /// <summary>
-        /// Объект менеджера анимаций настроек OPL
-        /// </summary>
-        public OPLAnimationManager? ManagerAnimation { get; set; }
 
         public Chat(ref StackPanel History, ref StackPanel Clips, ref OPLNetworkChat ChatElement)
         {
@@ -162,7 +155,7 @@ namespace OperPageLes.CORE.Network
         /// Осуществить принятие данных по переданному шаблону информации о данных
         /// </summary>
         /// <returns></returns>
-        internal async Task ReceiveNetworkData(OPLAnimationManager? ManagerAnimation)
+        internal async Task ReceiveNetworkData()
         {
             if (!DeviceClient.Connected)
                 throw new InvalidOperationException("Невозможно принять данные не имея текущее подключение");

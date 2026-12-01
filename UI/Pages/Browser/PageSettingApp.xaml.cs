@@ -1,9 +1,7 @@
-﻿using OPLAPI.OIEL.CORE.Browser;
-using OperPageLes.UI.Pages.Settings;
-using OPLAPI.CORE.Animation;
+﻿using OperPageLes.UI.Pages.Settings;
+using OPLAPI.OIEL.CORE.Browser;
 using System.Windows;
 using System.Windows.Controls;
-using OperPageLes.CORE.Enums.Theme;
 
 namespace OperPageLes.UI.Pages.Browser
 {
@@ -32,19 +30,6 @@ namespace OperPageLes.UI.Pages.Browser
         /// </summary>
         private int ActiveIndexColumn = -1;
 
-        /// <summary>
-        /// Объект менеджера анимаций настроек OPL
-        /// </summary>
-        public override OPLAnimationManager? ManagerAnimation
-        {
-            get => base.ManagerAnimation;
-            set
-            {
-                base.ManagerAnimation = value;
-                GeneralSetting.ManagerAnimation = value;
-            }
-        }
-
         public PageSettingApp()
         {
             InitializeComponent();
@@ -68,12 +53,12 @@ namespace OperPageLes.UI.Pages.Browser
                 //App.ThicknessAnimationType.AnimateEffect(IELGeneralButton, MarginProperty,
                 //    GetMarginAnimatePageButton(IELGeneralButton.Margin, false), TimeSpan.FromMilliseconds(IELGeneralButton.IELSettingObject.AnimationMillisecond));
             };
-            IELGeneralButton.OnActivateMouseLeft += (sender, e) =>
+            IELGeneralButton.BasicActivate += (sender, e) =>
             {
                 int OriginIndex = Grid.GetColumn(IELGeneralButton);
                 //ActiveBackgroundSetting?.SetUsedState(false);
                 //ActiveBackgroundSetting = IELGeneralButton.SourceBackground.Sou;
-                MainPageController.NextElement(GeneralSetting, ActiveIndexColumn < OriginIndex);
+                //MainPageController.NextElement(GeneralSetting, ActiveIndexColumn < OriginIndex);
                 ActiveIndexColumn = OriginIndex;
                 //ActiveBackgroundSetting.SetUsedState(true);
             };
@@ -90,12 +75,12 @@ namespace OperPageLes.UI.Pages.Browser
                 //App.ThicknessAnimationType.AnimateEffect(IELConsoleButton, MarginProperty,
                 //    GetMarginAnimatePageButton(IELConsoleButton.Margin, false), TimeSpan.FromMilliseconds(IELConsoleButton.IELSettingObject.AnimationMillisecond));
             };
-            IELConsoleButton.OnActivateMouseLeft += (sender, e) =>
+            IELConsoleButton.BasicActivate += (sender, e) =>
             {
                 int OriginIndex = Grid.GetColumn(IELConsoleButton);
                 //ActiveBackgroundSetting?.SetUsedState(false);
                 //ActiveBackgroundSetting = IELConsoleButton.SourceBackground;
-                MainPageController.NextElement(ConsoleSetting, ActiveIndexColumn < OriginIndex);
+                //MainPageController.NextElement(ConsoleSetting, ActiveIndexColumn < OriginIndex);
                 ActiveIndexColumn = OriginIndex;
                 //ActiveBackgroundSetting.SetUsedState(true);
             };
@@ -112,12 +97,12 @@ namespace OperPageLes.UI.Pages.Browser
                 //App.ThicknessAnimationType.AnimateEffect(IELPanelActionButton, MarginProperty,
                 //    GetMarginAnimatePageButton(IELPanelActionButton.Margin, false), TimeSpan.FromMilliseconds(IELPanelActionButton.IELSettingObject.AnimationMillisecond));
             };
-            IELPanelActionButton.OnActivateMouseLeft += (sender, e) =>
+            IELPanelActionButton.BasicActivate += (sender, e) =>
             {
                 int OriginIndex = Grid.GetColumn(IELPanelActionButton);
                 //ActiveBackgroundSetting?.SetUsedState(false);
                 //ActiveBackgroundSetting = IELPanelActionButton.SourceBackground;
-                MainPageController.NextElement(PanelActionSetting, ActiveIndexColumn < OriginIndex);
+                //MainPageController.NextElement(PanelActionSetting, ActiveIndexColumn < OriginIndex);
                 ActiveIndexColumn = OriginIndex;
                 //ActiveBackgroundSetting.SetUsedState(true);
             };

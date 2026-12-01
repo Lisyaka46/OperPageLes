@@ -53,8 +53,8 @@ namespace OperPageLes.UI.Windows.DEV
 
         //    ComboBoxSelectQData.SelectedIndex = 0;
 
-        //    IELSourceButton.OnActivateMouseLeft += (sender, e) => { };
-        //    IELSourceButton.OnActivateMouseRight += (sender, e) => { };
+        //    IELSourceButton.BasicActivate += (sender, e) => { };
+        //    IELSourceButton.AdditionalActivate += (sender, e) => { };
 
         //    ButtonCreateCode.Click += (sender, e) =>
         //    {
@@ -132,7 +132,7 @@ namespace OperPageLes.UI.Windows.DEV
         //    DialogResult Result = Dialog.ShowDialog();
         //    if (Result == System.Windows.Forms.DialogResult.Cancel) return;
         //    WnColor ResultColor = WnColor.FromArgb(Dialog.Color.A, Dialog.Color.R, Dialog.Color.G, Dialog.Color.B);
-        //    OPLAnimationManager.AnimateTakingZeroTo(null, ArrayBrushSource[ComboBoxSelectQData.SelectedIndex][(int)DataStateChange],
+        //    ManagerAnimation.AnimateTakingZeroTo(null, ArrayBrushSource[ComboBoxSelectQData.SelectedIndex][(int)DataStateChange],
         //                SolidColorBrush.ColorProperty, ResultColor, TimeSpan.FromMilliseconds(500d));
         //    qd.SetFromSpectrumColor(DataStateChange, ResultColor);
         //    ControlUpdateModeSetBrushQ(IELSourceButton.Palette);

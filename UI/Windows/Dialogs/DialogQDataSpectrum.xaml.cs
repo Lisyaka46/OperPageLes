@@ -63,12 +63,12 @@ namespace OperPageLes.UI.Windows.Dialogs
         //            ActivateColorPicker(BorderColorForeground, PaletteSpectrumManipulate.FG);
         //    };
 
-        //    IELButtonCancel.OnActivateMouseLeft += (sender, e) =>
+        //    IELButtonCancel.BasicActivate += (sender, e) =>
         //    {
         //        Close();
         //    };
 
-        //    IELButtonComplete.OnActivateMouseLeft += (sender, e) =>
+        //    IELButtonComplete.BasicActivate += (sender, e) =>
         //    {
         //        if (PaletteSpectrumSource != null && PaletteSpectrumManipulate != null)
         //        {
@@ -132,16 +132,16 @@ namespace OperPageLes.UI.Windows.Dialogs
         //    ColorPicker.Color.RGB_G = color.G;
         //    ColorPicker.Color.RGB_B = color.B;
         //    ColorPicker.Color.A = color.A;
-        //    OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, ColorPicker, StandardColorPicker.OpacityProperty,
+        //    ManagerAnimation.AnimateTakingZeroTo(ColorPicker, StandardColorPicker.OpacityProperty,
         //        1d, TimeSpan.FromMilliseconds(400d));
-        //    OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, TextBlockSelectIndicator, OpacityProperty,
+        //    ManagerAnimation.AnimateTakingZeroTo(TextBlockSelectIndicator, OpacityProperty,
         //        1d, TimeSpan.FromMilliseconds(400d));
 
         //    // Смещение позиции области относительно внешнего элемента
         //    System.Windows.Point OffsetPosElement = border.TransformToAncestor(
         //        GridColors).Transform(new System.Windows.Point(0, 0));
 
-        //    OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, TextBlockSelectIndicator, MarginProperty,
+        //    ManagerAnimation.AnimateTakingZeroTo(TextBlockSelectIndicator, MarginProperty,
         //        new Thickness(TextBlockSelectIndicator.Margin.Left, OffsetPosElement.Y - 4, TextBlockSelectIndicator.Margin.Right, TextBlockSelectIndicator.Margin.Bottom),
         //        TimeSpan.FromMilliseconds(300d));
         //}

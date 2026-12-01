@@ -5,7 +5,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
     xmlns:local="clr-namespace:OperPageLes.UI.Pages.Browser"
     xmlns:Base="clr-namespace:OPLAPI.OIEL.CORE.Browser;assembly=OPLAPI"
-    xmlns:IEL="clr-namespace:IEL.UserElementsControl;assembly=LibraryIEL"
+    xmlns:IEL="clr-namespace:LibraryIEL.UserElementsControl;assembly=LibraryIEL"
     xmlns:OIEL="clr-namespace:OPLAPI.OIEL.UserElementsControl;assembly=OPLAPI"
     xmlns:OPL="clr-namespace:OperPageLes.UI.UserElementsControl.Default"
     xmlns:System="clr-namespace:System;assembly=System.Runtime"
@@ -96,7 +96,7 @@
                 </Viewport3D>
                 <Grid x:Name="SourceGridContent" Grid.Row="2">
                     <StackPanel>
-                        <OIEL:OPLCheckBox x:Name="Check" CornerRadius="7,7,7,7" CheckBoxCornerRadius="5" FontSize="16" Text="Это текст" FontFamily="{DynamicResource Bree CYR var}" IsChecked="True" IsAnimatedSettingQ="True"/>
+                        <IEL:IELCheckBox x:Name="Check" CornerRadius="7,7,7,7" CheckBoxCornerRadius="5" FontSize="16" Text="Это текст" FontFamily="{DynamicResource Bree CYR var}" IsChecked="True" IsAnimatedSettingQ="True"/>
                         <Canvas x:Name="SourceContainer" Height="400" Width="400" Background="#CC2D2D2D">
                             <Border x:Name="Element1" BorderThickness="2,2,2,2" CornerRadius="5,5,5,5" Background="#FF1D1B1B" Padding="5,5,5,5" Canvas.Left="40" Canvas.Top="30" Width="120" Height="35">
                                 <Slider Width="100" HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -118,7 +118,7 @@
                                 <OPL:OPLReel x:Name="Reel4" Margin="20,2,0,2"/>
                                 <OPL:OPLReel x:Name="Reel5" Margin="2,2,0,2"/>
                                 <OPL:OPLReel x:Name="Reel6" Margin="2,2,0,2"/>
-                                <IEL:IELButtonText x:Name="IELButtonSpin" VerticalAlignment="Center" Text="Spin" MarginViewBox="8,5,8,5" CornerRadius="5,5,5,5" HorizontalAlignment="Right" Margin="10,0,0,0"/>
+                                <IEL:IELButtonText x:Name="IELButtonSpin" VerticalAlignment="Center" Text="Spin" CornerRadius="5,5,5,5" HorizontalAlignment="Right" Margin="10,0,0,0"/>
                             </StackPanel>
                         </Border>
                     </StackPanel>

@@ -1,7 +1,8 @@
-﻿using IEL.UserElementsControl;
-using IEL.UserElementsControl.Base;
+﻿using LibraryIEL.CORE.Animation;
+using LibraryIEL.UserElementsControl;
+using LibraryIEL.UserElementsControl.Base;
 using OperPageLes.CORE.Enums.Theme;
-using OPLAPI.CORE.Animation;
+
 using OPLAPI.CORE.Settings;
 using OPLAPI.CORE.Settings.Base;
 using OPLAPI.CORE.Settings.Parameters;
@@ -133,7 +134,7 @@ namespace OperPageLes.UI.Pages.Browser
             IELButtonText Element = (IELButtonText)sender;
             if (ActiveButtonCategory != null)
             {
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, ActiveButtonCategory, IELButtonText.MarginProperty,
+                ManagerAnimation.AnimateTakingZeroTo(ActiveButtonCategory, IELButtonText.MarginProperty,
                 new Thickness(0d, 2d, 15d, 2d), TimeSpan.FromMilliseconds(500d));
                 ActiveButtonCategory.SourceBackground.UsedState = false;
                 if (ActiveButtonCategory.Equals(Element))
@@ -144,7 +145,7 @@ namespace OperPageLes.UI.Pages.Browser
                 }
             }
             ActiveButtonCategory = Element;
-            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, Element, IELButtonText.MarginProperty,
+            ManagerAnimation.AnimateTakingZeroTo(Element, IELButtonText.MarginProperty,
                 new Thickness(0d, 2d, 2d, 2d), TimeSpan.FromMilliseconds(500d));
             Element.SourceBackground.UsedState = true;
             ActivateCategory(SourceVisualCategories[(string)Element.Tag]);
@@ -163,9 +164,9 @@ namespace OperPageLes.UI.Pages.Browser
         {
             if (ActivePanelCategory != null)
             {
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, ActivePanelCategory, MarginProperty,
+                ManagerAnimation.AnimateTakingZeroTo(ActivePanelCategory, MarginProperty,
                     new Thickness(-5d), TimeSpan.FromMilliseconds(500d));
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, ActivePanelCategory, OpacityProperty,
+                ManagerAnimation.AnimateTakingZeroTo(ActivePanelCategory, OpacityProperty,
                     0d, TimeSpan.FromMilliseconds(500d));
                 ActivePanelCategory.IsEnabled = false;
                 Canvas.SetZIndex(ActivePanelCategory, -1);
@@ -173,9 +174,9 @@ namespace OperPageLes.UI.Pages.Browser
             }
             if (ActivateCategory != null)
             {
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, ActivateCategory, MarginProperty,
+                ManagerAnimation.AnimateTakingZeroTo(ActivateCategory, MarginProperty,
                     new Thickness(0d), TimeSpan.FromMilliseconds(500d));
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, ActivateCategory, OpacityProperty,
+                ManagerAnimation.AnimateTakingZeroTo(ActivateCategory, OpacityProperty,
                     1d, TimeSpan.FromMilliseconds(500d));
             }
             else return;
@@ -199,7 +200,6 @@ namespace OperPageLes.UI.Pages.Browser
                 Margin = new(0d, 2d, 15d, 2d),
                 CornerRadius = new(0d, 10d, 10d, 0d),
                 Height = 35d,
-                MarginViewBox = new(2d),
                 Text = Category.NameCategory,
                 //Palette = App.CurrentApp.ActiveThemeApplication[PaletteEnum.Aquamarine],
                 DataContext = Category,
@@ -217,7 +217,7 @@ namespace OperPageLes.UI.Pages.Browser
                 }
             };
             BindingOperations.SetBinding(Result, IELButtonText.FontFamilyProperty, BindingCategoryText);
-            Result.OnActivateMouseLeft += HandlerActivateCategory;
+            Result.BasicActivate += HandlerActivateCategory;
             return Result;
         }
 
@@ -235,19 +235,18 @@ namespace OperPageLes.UI.Pages.Browser
         {
             if (NewParameter.TypeParameterValue == typeof(bool))
             {
-                OPLCheckBox ResultCheckBox = new()
+                IELCheckBox ResultCheckBox = new()
                 {
                     Text = NewParameter.ParameterName,
                     IsChecked = (bool)NewParameter.Value,
                     VerticalAlignment = VerticalAlignment.Top,
                     HorizontalAlignment = System.Windows.HorizontalAlignment.Stretch,
-                    ManagerAnimation = ManagerAnimation,
                     //Palette = App.CurrentApp.ActiveThemeApplication[PaletteEnum.PastelBlue],
                     CheckBoxCornerRadius = 5d,
                     CornerRadius = new(8d),
                     Margin = new(5d),
                 };
-                BindingOperations.SetBinding(ResultCheckBox, OPLCheckBox.FontFamilyProperty, BindingParameterText);
+                BindingOperations.SetBinding(ResultCheckBox, IELCheckBox.FontFamilyProperty, BindingParameterText);
                 ResultCheckBox.IsCheckedChanged += (sender, e) =>
                 {
                     ParameterSettingBase.SetValue(NewParameter, e);

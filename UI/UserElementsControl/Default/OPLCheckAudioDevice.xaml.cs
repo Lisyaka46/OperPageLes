@@ -1,7 +1,5 @@
-﻿using IEL.UserElementsControl.Base;
-using OperPageLes.CORE.Enums.Theme;
+﻿using LibraryIEL.CORE.Animation;
 using OperPageLes.CORE.Struct;
-using OPLAPI.CORE.Animation;
 using System.Windows;
 using System.Windows.Media;
 using OPRES = OperPageLes.Properties.Resources;
@@ -62,24 +60,9 @@ namespace OperPageLes.UI.UserElementsControl.Default
         #endregion
 
         /// <summary>
-        /// Объект события активации левым щелчком мыши
-        /// </summary>
-        public event IELButtonBase.ActivateHandler? OnActivateMouseLeft;
-
-        /// <summary>
-        /// Объект события активации правым щелчком мыши
-        /// </summary>
-        public event IELButtonBase.ActivateHandler? OnActivateMouseRight;
-
-        /// <summary>
         /// Текущий индекс аудио девайса
         /// </summary>
         internal int IndexCurrentDevice;
-
-        /// <summary>
-        /// Объект менеджера анимаций настроек OPL
-        /// </summary>
-        public OPLAnimationManager? ManagerAnimation { get; set; }
 
         /// <summary>
         /// Свойство данных активации
@@ -95,21 +78,12 @@ namespace OperPageLes.UI.UserElementsControl.Default
             set
             {
                 if (_Activate == value) return;
-                else if (ManagerAnimation != null)
-                {
-                    OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, ImageBrushIcon, ImageBrush.OpacityProperty,
+                ManagerAnimation.AnimateTakingZeroTo(ImageBrushIcon, ImageBrush.OpacityProperty,
                         value ? 1d : 0d, TimeSpan.FromMilliseconds(600d));
-                    OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, BorderActive, WidthProperty,
-                        value ? 20d : 0d, TimeSpan.FromMilliseconds(500d));
-                    OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, BorderActive, HeightProperty,
-                        value ? 20d : 0d, TimeSpan.FromMilliseconds(500d));
-                }
-                else
-                {
-                    ImageBrushIcon.Opacity = value ? 1d : 0d;
-                    BorderActive.Width = value ? 20d : 0d;
-                    BorderActive.Height = value ? 20d : 0d;
-                }
+                ManagerAnimation.AnimateTakingZeroTo(BorderActive, WidthProperty,
+                    value ? 20d : 0d, TimeSpan.FromMilliseconds(500d));
+                ManagerAnimation.AnimateTakingZeroTo(BorderActive, HeightProperty,
+                    value ? 20d : 0d, TimeSpan.FromMilliseconds(500d));
                 _Activate = value;
             }
         }
@@ -119,8 +93,8 @@ namespace OperPageLes.UI.UserElementsControl.Default
             InitializeComponent();
             //DeviceButton.Palette = App.CurrentApp.ActiveThemeApplication[PaletteEnum.Tangerine];
             DeviceButton.Text = "Неизвестный";
-            DeviceButton.OnActivateMouseLeft += (sender, e) => OnActivateMouseLeft?.Invoke(this, e);
-            DeviceButton.OnActivateMouseRight += (sender, e) => OnActivateMouseRight?.Invoke(this, e);
+            //DeviceButton.BasicActivate += (sender, e) => OnActivateMouseLeft?.Invoke(this, e);
+            //DeviceButton.AdditionalActivate += (sender, e) => OnActivateMouseRight?.Invoke(this, e);
             ImageBrushIcon.Opacity = 0d;
             ImageBrushIcon.ImageSource = StructDirectoryResources.GetResourceBitmap(nameof(OPRES.Check));
             BorderActive.Width = 0d;

@@ -1,23 +1,15 @@
-﻿using OPLAPI.CORE.Animation;
-using OPLAPI.CORE.Interfaces;
-using System.Windows;
+﻿using LibraryIEL.CORE.Animation;
 using System.Windows.Controls;
-using System.Windows.Media.Animation;
 
 namespace OperPageLes.UI.Pages.Settings
 {
     /// <summary>
     /// Логика взаимодействия для PageConsoleSetting.xaml
     /// </summary>
-    public partial class PageConsoleSetting : Page, IOPLAnimate
+    public partial class PageConsoleSetting : Page
     {
         //
         private int OriginalConsoleScrollForce;
-
-        /// <summary>
-        /// Объект менеджера анимаций настроек OPL
-        /// </summary>
-        public OPLAnimationManager? ManagerAnimation { get; set; }
 
         public PageConsoleSetting()
         {
@@ -58,13 +50,13 @@ namespace OperPageLes.UI.Pages.Settings
                 if ((e.NewValue != OriginalConsoleScrollForce && e.OldValue == OriginalConsoleScrollForce) ||
                     (e.NewValue == OriginalConsoleScrollForce && e.OldValue != OriginalConsoleScrollForce))
                 {
-                    OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, BorderSettingScrollForce, HeightProperty,
+                    ManagerAnimation.AnimateTakingZeroTo(BorderSettingScrollForce, HeightProperty,
                         e.NewValue != OriginalConsoleScrollForce ? 50d : 6d, TimeSpan.FromMilliseconds(1200d));
-                    OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, BorderSettingScrollForce, OpacityProperty,
+                    ManagerAnimation.AnimateTakingZeroTo(BorderSettingScrollForce, OpacityProperty,
                         e.NewValue != OriginalConsoleScrollForce ? 1d : 0d, TimeSpan.FromMilliseconds(1200d));
                 }
             };
-            //IELButtonClearScrollForceValue.OnActivateMouseLeft += (sender, e) =>
+            //IELButtonClearScrollForceValue.BasicActivate += (sender, e) =>
             //{
             //    SliderScrollForce.Value = OriginalConsoleScrollForce;
             //    App.CurrentApp.SettingMainApplication.ConsoleScrollForce.Value = OriginalConsoleScrollForce;

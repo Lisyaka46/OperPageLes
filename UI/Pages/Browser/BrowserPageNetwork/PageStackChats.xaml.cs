@@ -1,8 +1,5 @@
-﻿using OperPageLes.CORE.Enums.Theme;
-using OperPageLes.CORE.Network;
+﻿using OperPageLes.CORE.Network;
 using OperPageLes.UI.Windows.Dialogs;
-using OPLAPI.CORE.Animation;
-using OPLAPI.CORE.Interfaces;
 using OPLAPI.OIEL.UserElementsControl.Network;
 using System.Windows;
 using System.Windows.Controls;
@@ -13,13 +10,8 @@ namespace OperPageLes.UI.Pages.Browser.BrowserPageNetwork
     /// <summary>
     /// Логика взаимодействия для PageStackChats.xaml
     /// </summary>
-    public partial class PageStackChats : Page, IOPLAnimate
+    public partial class PageStackChats : Page
     {
-        /// <summary>
-        /// Менеджер анимаций
-        /// </summary>
-        public OPLAnimationManager? ManagerAnimation { get; set; }
-
         /// <summary>
         /// Объект прослушивания подключений по конкретному порту
         /// </summary>
@@ -72,7 +64,7 @@ namespace OperPageLes.UI.Pages.Browser.BrowserPageNetwork
 
             TokenSourceReceiveClientData = new();
 
-            IELButtonNewChat.OnActivateMouseLeft += (sender, e) =>
+            IELButtonNewChat.BasicActivate += (sender, e) =>
             {
 
                 DialogConnect dialog = new();
@@ -102,7 +94,7 @@ namespace OperPageLes.UI.Pages.Browser.BrowserPageNetwork
                     for (i = 0; i < Chats.Count; i++)
                     {
                         if (Chats[i].DeviceClient.DeviceClientMessageObjInfo.Available > 0)
-                            await Dispatcher.InvokeAsync(() => Chats[i].ReceiveNetworkData(ManagerAnimation));
+                            await Dispatcher.InvokeAsync(() => Chats[i].ReceiveNetworkData());
                         else await Task.Delay(100);
                     }
                 }

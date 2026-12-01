@@ -1,12 +1,11 @@
-﻿using IEL.CORE.Enums;
-using InterpreterCommand.Classes;
-using OPLAPI.OIEL.UserElementsControl;
+﻿using LibraryIEL.CORE.Animation;
+using LibraryIEL.CORE.Themes.Palettes;
 using OperPageLes.CORE.Enums;
 using OperPageLes.CORE.Struct;
 using OperPageLes.UI.Pages.ActionPanel.PageConsole;
 using OperPageLes.UI.UserElementsControl.Default;
-using OPLAPI.CORE.Animation;
 using OPLAPI.OIEL.CORE.Browser;
+using OPLAPI.OIEL.UserElementsControl;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
@@ -14,8 +13,6 @@ using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media.Animation;
 using OPRES = OperPageLes.Properties.Resources;
-using OperPageLes.CORE.Enums.Theme;
-using LibraryIEL.CORE.Themes.Palettes;
 
 namespace OperPageLes.UI.Pages.Browser.InlayPages
 {
@@ -66,19 +63,6 @@ namespace OperPageLes.UI.Pages.Browser.InlayPages
         /// </summary>
         internal StackPanel StackPanelConsole { get; private set; }
 
-        /// <summary>
-        /// Объект менеджера анимаций настроек OPL
-        /// </summary>
-        public override OPLAnimationManager? ManagerAnimation
-        {
-            get => base.ManagerAnimation;
-            set
-            {
-                base.ManagerAnimation = value;
-                HitCommandsInterpreter.ManagerAnimation = value;
-            }
-        }
-
         public PageConsole()
         {
             InitializeComponent();
@@ -116,7 +100,7 @@ namespace OperPageLes.UI.Pages.Browser.InlayPages
 
             #region ButtonReturnCommand
             //App.CurrentApp.ActiveThemeApplication[PaletteEnum.Green].ConnectPalleteFromIELElement(ButtonReturnCommand);
-            ButtonReturnCommand.OnActivateMouseLeft += async (sender, e) =>
+            ButtonReturnCommand.BasicActivate += async (sender, e) =>
             {
                 if (TextBoxCommandInput.Text.Length == 0) return;
                 else if (HitUse) HitCommandsInterpreter.ChangeVisualHintCommand(OPLHitInterpreter.HitStateEnum.Hidden);
@@ -128,7 +112,7 @@ namespace OperPageLes.UI.Pages.Browser.InlayPages
 
             #region HitCommandsInterpreter
             //HitCommandsInterpreter.ManagerAnimation = App.CurrentApp.ManagerAnimation;
-            HitCommandsInterpreter.Connect(App.CurrentApp.Interpreter, in TextBoxCommandInput.TextBoxMain);
+            //HitCommandsInterpreter.Connect(App.CurrentApp.Interpreter, in TextBoxCommandInput.TextBoxMain);
             //App.CurrentApp.SettingMainApplication.HitUse.Changed += (Old, New) =>
             //{
             //    if (!New && HitCommandsInterpreter.StateVisibleHit != OPLHitInterpreter.HitStateEnum.Hidden)
@@ -156,32 +140,32 @@ namespace OperPageLes.UI.Pages.Browser.InlayPages
             BorderCommandInformation.Width = BorderButtonPanelInformationController.Width;
             BorderButtonPanelInformationController.MouseLeftButtonUp += (sender, e) =>
             {
-                if (ManagerAnimation != null)
+                if (ManagerAnimation.IsEnabled)
                 {
-                    DoubleAnimation animation = ManagerAnimation.GetCloneAnimationElementFromType<DoubleAnimation>();
-                    animation.EasingFunction = new BackEase()
-                    {
-                        Amplitude = 0.15d,
-                        EasingMode = EasingMode.EaseOut,
-                    };
-                    animation.Duration = TimeSpan.FromMilliseconds(400d);
-                    if (BorderCommandInformation.HorizontalAlignment == System.Windows.HorizontalAlignment.Left)
-                    {
-                        animation.FillBehavior = FillBehavior.Stop;
-                        animation.To = BorderConsole.ActualWidth;
-                        animation.Completed += (sender, e) =>
-                        {
-                            BorderCommandInformation.Width = double.NaN;
-                            BorderCommandInformation.HorizontalAlignment = System.Windows.HorizontalAlignment.Stretch;
-                        };
-                    }
-                    else
-                    {
-                        BorderCommandInformation.HorizontalAlignment = System.Windows.HorizontalAlignment.Left;
-                        animation.From = BorderConsole.ActualWidth;
-                        animation.To = BorderButtonPanelInformationController.Width;
-                    }
-                    BorderCommandInformation.BeginAnimation(WidthProperty, animation);
+                    //DoubleAnimation animation = ManagerAnimation.GetCloneAnimationElementFromType<DoubleAnimation>();
+                    //animation.EasingFunction = new BackEase()
+                    //{
+                    //    Amplitude = 0.15d,
+                    //    EasingMode = EasingMode.EaseOut,
+                    //};
+                    //animation.Duration = TimeSpan.FromMilliseconds(400d);
+                    //if (BorderCommandInformation.HorizontalAlignment == System.Windows.HorizontalAlignment.Left)
+                    //{
+                    //    animation.FillBehavior = FillBehavior.Stop;
+                    //    animation.To = BorderConsole.ActualWidth;
+                    //    animation.Completed += (sender, e) =>
+                    //    {
+                    //        BorderCommandInformation.Width = double.NaN;
+                    //        BorderCommandInformation.HorizontalAlignment = System.Windows.HorizontalAlignment.Stretch;
+                    //    };
+                    //}
+                    //else
+                    //{
+                    //    BorderCommandInformation.HorizontalAlignment = System.Windows.HorizontalAlignment.Left;
+                    //    animation.From = BorderConsole.ActualWidth;
+                    //    animation.To = BorderButtonPanelInformationController.Width;
+                    //}
+                    //BorderCommandInformation.BeginAnimation(WidthProperty, animation);
                 }
                 else if (BorderCommandInformation.HorizontalAlignment == System.Windows.HorizontalAlignment.Left)
                 {
@@ -234,106 +218,106 @@ namespace OperPageLes.UI.Pages.Browser.InlayPages
                     }
                 }
             };
-            TextBoxCommandInput.KeyUp += async (sender, e) =>
-            {
-                SaveKeyDown = false;
-                switch (e.Key)
-                {
-                    case Key.Enter:
-                        SaveStringPrintBuffer = string.Empty;
-                        TextBoxCommandInput.SetActiveSpecrum(SpectrumColor.Used);
-                        if (SelectNavigation == SelectNavigationPageConsoleEnum.HitCommands)
-                        {
-                            SetSelectNavigation(SelectNavigationPageConsoleEnum.None);
-                            TextBoxCommandInput.Text += "* ";
-                        }
-                        else if (TextBoxCommandInput.Text.Length > 0)
-                        {
-                            if (HitCommandsInterpreter.StateVisibleHit != OPLHitInterpreter.HitStateEnum.Hidden)
-                                HitCommandsInterpreter.ChangeVisualHintCommand(OPLHitInterpreter.HitStateEnum.Hidden);
+            //TextBoxCommandInput.KeyUp += async (sender, e) =>
+            //{
+            //    SaveKeyDown = false;
+            //    switch (e.Key)
+            //    {
+            //        case Key.Enter:
+            //            SaveStringPrintBuffer = string.Empty;
+            //            TextBoxCommandInput.SetActiveSpecrum(SpectrumColor.Used);
+            //            if (SelectNavigation == SelectNavigationPageConsoleEnum.HitCommands)
+            //            {
+            //                SetSelectNavigation(SelectNavigationPageConsoleEnum.None);
+            //                TextBoxCommandInput.Text += "* ";
+            //            }
+            //            else if (TextBoxCommandInput.Text.Length > 0)
+            //            {
+            //                if (HitCommandsInterpreter.StateVisibleHit != OPLHitInterpreter.HitStateEnum.Hidden)
+            //                    HitCommandsInterpreter.ChangeVisualHintCommand(OPLHitInterpreter.HitStateEnum.Hidden);
 
-                            string Command = TextBoxCommandInput.Text;
-                            TextBoxCommandInput.Text = string.Empty;
-                            await ActivateCommand(Command);
-                        }
-                        break;
-                    case Key.Escape:
-                        TextBoxCommandInput.Text = SaveStringPrintBuffer.Length > 0 ? SaveStringPrintBuffer : string.Empty;
-                        SaveStringPrintBuffer = string.Empty;
-                        if (TextBoxCommandInput.Text.Length > 0)
-                        {
-                            SetSelectNavigation(SelectNavigationPageConsoleEnum.None);
-                        }
-                        else if (HitCommandsInterpreter.StateVisibleHit != OPLHitInterpreter.HitStateEnum.Hidden)
-                            HitCommandsInterpreter.ChangeVisualHintCommand(OPLHitInterpreter.HitStateEnum.Hidden);
-                        break;
-                    case Key.Apps:
-                        //if (!App.CurrentApp.GUIE_MainWindow.IELActionPanelMain.PanelActionActivate)
-                        //    App.CurrentApp.GUIE_MainWindow.IELActionPanelMain.OpenPanelAction(RichTextBoxMainMessage, ConsolePage,
-                        //        PositionAnimActionPanel.CenterObject, OrientationPositionCursor.LeftUp);
-                        //else
-                        //    App.CurrentApp.GUIE_MainWindow.IELActionPanelMain.ClosePanelAction(PositionAnimActionPanel.CenterObject);
-                        break;
-                    case Key.Tab:
-                    case Key.Down:
-                    case Key.Up:
-                        if (HitCommandsInterpreter.StateVisibleHit == OPLHitInterpreter.HitStateEnum.Hidden && BufferPage.BufferCommand != null)
-                        {
-                            if (e.Key == Key.Up)
-                            {
-                                if (BufferPage.BufferCommand.Count == 0) return;
-                                if (ActiveIndexBufferInput == -1)
-                                {
-                                    SaveStringPrintBuffer = TextBoxCommandInput.Text;
-                                    ActiveIndexBufferInput = BufferPage.BufferCommand.Count - 1;
-                                }
-                                else ActiveIndexBufferInput = ActiveIndexBufferInput > 0 ? ActiveIndexBufferInput - 1 : BufferPage.BufferCommand.Count - 1;
-                                TextBoxCommandInput.Text = BufferPage.BufferCommand.BufferElements[ActiveIndexBufferInput];
-                            }
-                            else if (e.Key == Key.Down || e.Key == Key.Tab)
-                            {
-                                if (BufferPage.BufferCommand.Count == 0) return;
-                                if (ActiveIndexBufferInput == -1)
-                                {
-                                    SaveStringPrintBuffer = TextBoxCommandInput.Text;
-                                    ActiveIndexBufferInput = 0;
-                                }
-                                else ActiveIndexBufferInput = ActiveIndexBufferInput < BufferPage.BufferCommand.Count - 1 ? ActiveIndexBufferInput + 1 : 0;
-                                TextBoxCommandInput.Text = BufferPage.BufferCommand.BufferElements[ActiveIndexBufferInput];
-                            }
-                        }
-                        else return;
-                        break;
-                    default:
-                        if (SelectNavigation == SelectNavigationPageConsoleEnum.HitCommands)
-                            SetSelectNavigation(SelectNavigationPageConsoleEnum.None);
-                        break;
-                }
-                if (HitUse && SelectNavigation != SelectNavigationPageConsoleEnum.HitCommands)
-                {
-                    if (TextBoxCommandInput.Text.Length > 0 && TextBoxCommandInput.Text.Contains('*') &&
-                        HitCommandsInterpreter.StateVisibleHit != OPLHitInterpreter.HitStateEnum.VisibleOneCommand)
-                    {
-                        ActiveIndexBufferInput = -1;
-                        HitCommandsInterpreter.UsingOneHitCommand(TextBoxCommandInput.Text);
-                        return;
-                    }
-                    else if (TextBoxCommandInput.Text.Length == 0 && HitCommandsInterpreter.StateVisibleHit != OPLHitInterpreter.HitStateEnum.Hidden)
-                        HitCommandsInterpreter.ChangeVisualHintCommand(OPLHitInterpreter.HitStateEnum.Hidden);
-                    else if (!TextBoxCommandInput.Text.Contains('*') && TextBoxCommandInput.Text.Length > 0)
-                    {
-                        ActiveIndexBufferInput = -1;
-                        HitCommandsInterpreter.UsingAllHintCommand(TextBoxCommandInput.Text);
-                    }
-                }
-            };
+            //                string Command = TextBoxCommandInput.Text;
+            //                TextBoxCommandInput.Text = string.Empty;
+            //                await ActivateCommand(Command);
+            //            }
+            //            break;
+            //        case Key.Escape:
+            //            TextBoxCommandInput.Text = SaveStringPrintBuffer.Length > 0 ? SaveStringPrintBuffer : string.Empty;
+            //            SaveStringPrintBuffer = string.Empty;
+            //            if (TextBoxCommandInput.Text.Length > 0)
+            //            {
+            //                SetSelectNavigation(SelectNavigationPageConsoleEnum.None);
+            //            }
+            //            else if (HitCommandsInterpreter.StateVisibleHit != OPLHitInterpreter.HitStateEnum.Hidden)
+            //                HitCommandsInterpreter.ChangeVisualHintCommand(OPLHitInterpreter.HitStateEnum.Hidden);
+            //            break;
+            //        case Key.Apps:
+            //            //if (!App.CurrentApp.GUIE_MainWindow.IELActionPanelMain.PanelActionActivate)
+            //            //    App.CurrentApp.GUIE_MainWindow.IELActionPanelMain.OpenPanelAction(RichTextBoxMainMessage, ConsolePage,
+            //            //        PositionAnimActionPanel.CenterObject, OrientationPositionCursor.LeftUp);
+            //            //else
+            //            //    App.CurrentApp.GUIE_MainWindow.IELActionPanelMain.ClosePanelAction(PositionAnimActionPanel.CenterObject);
+            //            break;
+            //        case Key.Tab:
+            //        case Key.Down:
+            //        case Key.Up:
+            //            if (HitCommandsInterpreter.StateVisibleHit == OPLHitInterpreter.HitStateEnum.Hidden && BufferPage.BufferCommand != null)
+            //            {
+            //                if (e.Key == Key.Up)
+            //                {
+            //                    if (BufferPage.BufferCommand.Count == 0) return;
+            //                    if (ActiveIndexBufferInput == -1)
+            //                    {
+            //                        SaveStringPrintBuffer = TextBoxCommandInput.Text;
+            //                        ActiveIndexBufferInput = BufferPage.BufferCommand.Count - 1;
+            //                    }
+            //                    else ActiveIndexBufferInput = ActiveIndexBufferInput > 0 ? ActiveIndexBufferInput - 1 : BufferPage.BufferCommand.Count - 1;
+            //                    TextBoxCommandInput.Text = BufferPage.BufferCommand.BufferElements[ActiveIndexBufferInput];
+            //                }
+            //                else if (e.Key == Key.Down || e.Key == Key.Tab)
+            //                {
+            //                    if (BufferPage.BufferCommand.Count == 0) return;
+            //                    if (ActiveIndexBufferInput == -1)
+            //                    {
+            //                        SaveStringPrintBuffer = TextBoxCommandInput.Text;
+            //                        ActiveIndexBufferInput = 0;
+            //                    }
+            //                    else ActiveIndexBufferInput = ActiveIndexBufferInput < BufferPage.BufferCommand.Count - 1 ? ActiveIndexBufferInput + 1 : 0;
+            //                    TextBoxCommandInput.Text = BufferPage.BufferCommand.BufferElements[ActiveIndexBufferInput];
+            //                }
+            //            }
+            //            else return;
+            //            break;
+            //        default:
+            //            if (SelectNavigation == SelectNavigationPageConsoleEnum.HitCommands)
+            //                SetSelectNavigation(SelectNavigationPageConsoleEnum.None);
+            //            break;
+            //    }
+            //    if (HitUse && SelectNavigation != SelectNavigationPageConsoleEnum.HitCommands)
+            //    {
+            //        if (TextBoxCommandInput.Text.Length > 0 && TextBoxCommandInput.Text.Contains('*') &&
+            //            HitCommandsInterpreter.StateVisibleHit != OPLHitInterpreter.HitStateEnum.VisibleOneCommand)
+            //        {
+            //            ActiveIndexBufferInput = -1;
+            //            HitCommandsInterpreter.UsingOneHitCommand(TextBoxCommandInput.Text);
+            //            return;
+            //        }
+            //        else if (TextBoxCommandInput.Text.Length == 0 && HitCommandsInterpreter.StateVisibleHit != OPLHitInterpreter.HitStateEnum.Hidden)
+            //            HitCommandsInterpreter.ChangeVisualHintCommand(OPLHitInterpreter.HitStateEnum.Hidden);
+            //        else if (!TextBoxCommandInput.Text.Contains('*') && TextBoxCommandInput.Text.Length > 0)
+            //        {
+            //            ActiveIndexBufferInput = -1;
+            //            HitCommandsInterpreter.UsingAllHintCommand(TextBoxCommandInput.Text);
+            //        }
+            //    }
+            //};
             TextBoxCommandInput.Focus();
             #endregion
 
             #region IELImageButtonHelp
             //App.CurrentApp.ActiveThemeApplication[PaletteSpectrumEnum.Jade].ConnectPalleteFromIELElement(IELImageButtonHelp);
             //IELImageButtonHelp.Source = StructDirectoryResources.GetResourceBitmap(nameof(OPRES.LightBulb));
-            //IELImageButtonHelp.OnActivateMouseLeft += (sender, e) =>
+            //IELImageButtonHelp.BasicActivate += (sender, e) =>
             //{
             //    WindowDiscriptionCommands WindowDescription = new()
             //    {
@@ -363,10 +347,10 @@ namespace OperPageLes.UI.Pages.Browser.InlayPages
         /// <param name="SelectViewer">Визуализатор команды который был выделен</param>
         private void UsingPanelActionFromConsolePage(OPLCommandViewer? SelectViewer)
         {
-            PageConsoleActionPanelMain.CommandViewerSelect = SelectViewer;
-            PageConsoleActionPanelMain.IELButtonCommandBuffer.IsEnabled = BufferPage != null;
-            App.GUIE_PanelAction.UsingPanelAction(IELScrollConsole, PageConsoleActionPanelMain,
-                Orientation: OrientationPositionCursor.RightDown);
+            //PageConsoleActionPanelMain.CommandViewerSelect = SelectViewer;
+            //PageConsoleActionPanelMain.IELButtonCommandBuffer.IsEnabled = BufferPage != null;
+            //App.GUIE_PanelAction.OpenPanelAction(IELScrollConsole, PageConsoleActionPanelMain,
+            //    Orientation: OrientationPositionCursor.RightDown);
         }
         #endregion
 
@@ -455,10 +439,10 @@ namespace OperPageLes.UI.Pages.Browser.InlayPages
 
             StackPanelConsole.Children.Add(Viewer);
             //IELScrollConsole.SourceViewer.ScrollToEnd();
-            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, Viewer, MarginProperty,
-                new Thickness(5), TimeSpan.FromMilliseconds(600d));
-            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, Viewer, OpacityProperty,
-                1d, TimeSpan.FromMilliseconds(600d));
+            //ManagerAnimation.AnimateTakingZeroTo(Viewer, MarginProperty,
+            //    new Thickness(5), TimeSpan.FromMilliseconds(600d));
+            //ManagerAnimation.AnimateTakingZeroTo(Viewer, OpacityProperty,
+            //    1d, TimeSpan.FromMilliseconds(600d));
             return Viewer;
         }
 
@@ -468,26 +452,26 @@ namespace OperPageLes.UI.Pages.Browser.InlayPages
         /// <param name="Element">Удаляемый визуализационный элемент</param>
         internal void DeleteCommandViewer(OPLCommandViewer Element)
         {
-            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, Element, MarginProperty,
-                new Thickness(0), TimeSpan.FromMilliseconds(300d));
-            if (ManagerAnimation != null)
+            //ManagerAnimation.AnimateTakingZeroTo(Element, MarginProperty,
+            //    new Thickness(0), TimeSpan.FromMilliseconds(300d));
+            if (ManagerAnimation.IsEnabled)
             {
-                DoubleAnimation animation = ManagerAnimation.GetCloneAnimationElementFromType<DoubleAnimation>();
-                animation.Duration = TimeSpan.FromMilliseconds(400d);
-                animation.From = Element.ActualHeight;
-                animation.To = 0d;
-                Element.BeginAnimation(HeightProperty, animation);
-                animation.FillBehavior = FillBehavior.Stop;
-                animation.Completed += (sender, e) =>
-                {
-                    //Element.BeginAnimation(OpacityProperty, null);
-                    //Element.BeginAnimation(HeightProperty, null);
-                    //Element.Height = 0d;
-                    //Element.Opacity = 0d;
-                    StackPanelConsole.Children.Remove(Element);
-                };
-                animation.From = 1d;
-                Element.BeginAnimation(OpacityProperty, animation);
+                //DoubleAnimation animation = ManagerAnimation.GetCloneAnimationElementFromType<DoubleAnimation>();
+                //animation.Duration = TimeSpan.FromMilliseconds(400d);
+                //animation.From = Element.ActualHeight;
+                //animation.To = 0d;
+                //Element.BeginAnimation(HeightProperty, animation);
+                //animation.FillBehavior = FillBehavior.Stop;
+                //animation.Completed += (sender, e) =>
+                //{
+                //    //Element.BeginAnimation(OpacityProperty, null);
+                //    //Element.BeginAnimation(HeightProperty, null);
+                //    //Element.Height = 0d;
+                //    //Element.Opacity = 0d;
+                //    StackPanelConsole.Children.Remove(Element);
+                //};
+                //animation.From = 1d;
+                //Element.BeginAnimation(OpacityProperty, animation);
             } else StackPanelConsole.Children.Remove(Element);
         }
 
@@ -500,9 +484,9 @@ namespace OperPageLes.UI.Pages.Browser.InlayPages
         public async Task ActivateCommand(string Command)
         {
             if (Command.Length == 0) return;
-            BufferPage?.InsertCommandFromBuffer(Command, this);
+            //BufferPage?.InsertCommandFromBuffer(Command, this);
 
-            await App.CurrentApp.ActivateActionCommand(CreateNewCommandViewer(COMInterpreterBase.ReadNameCommand(Command)), Command);
+            //await App.CurrentApp.ActivateActionCommand(CreateNewCommandViewer(COMInterpreterBase.ReadNameCommand(Command)), Command);
         }
         #endregion
     }

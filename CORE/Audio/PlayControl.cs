@@ -1,11 +1,10 @@
-﻿using IEL.UserElementsControl.Base;
+﻿using LibraryIEL.CORE.Animation;
+using LibraryIEL.UserElementsControl.Base;
 using OperPageLes.CORE.Struct;
 using OperPageLes.UI.UserElementsControl.Default;
-using OPLAPI.CORE.Animation;
 using System.IO;
 using System.Reflection;
 using System.Windows.Controls;
-using System.Windows.Media.Animation;
 using Un4seen.Bass;
 
 namespace OperPageLes.CORE.Audio
@@ -123,37 +122,38 @@ namespace OperPageLes.CORE.Audio
         }
 
         #region Visual Control
-        /// <summary>
-        /// Обновить отображение аудио устройств для контейнера
-        /// </summary>
-        /// <param name="ContainerVisualElements">Контейнер отображаемых элементов аудио устройств</param>
-        /// <param name="Manager">Менеджер анимаций для элементов</param>
-        /// <param name="ChangeDeviceHandler">Событие изменения аудио устройства</param>
-        internal void UpdateVisualElementsFromStackPanel(StackPanel ContainerVisualElements, OPLAnimationManager? Manager,
-            IELButtonBase.ActivateHandler ChangeDeviceHandler)
-        {
-            if (Manager != null)
-            {
-                DoubleAnimation animation = Manager.GetCloneAnimationElementFromType<DoubleAnimation>();
-                animation.To = 0d;
-                animation.Duration = TimeSpan.FromMilliseconds(600d);
-                animation.FillBehavior = FillBehavior.Stop;
-                animation.Completed += (sender, e) =>
-                {
-                    ContainerVisualElements.Opacity = 0d;
-                    SetDataDevices(in ContainerVisualElements, in Manager, in ChangeDeviceHandler);
-                    OPLAnimationManager.AnimateTakingZeroTo(Manager, ContainerVisualElements, StackPanel.OpacityProperty,
-                        1d, TimeSpan.FromMilliseconds(600d));
-                };
-                ContainerVisualElements.BeginAnimation(StackPanel.OpacityProperty, animation);
-            }
-            else
-            {
-                ContainerVisualElements.Opacity = 0d;
-                SetDataDevices(in ContainerVisualElements, in Manager, in ChangeDeviceHandler);
-                ContainerVisualElements.Opacity = 1d;
-            }
-        }
+//        /// <summary>
+//        /// Обновить отображение аудио устройств для контейнера
+//        /// </summary>
+//        /// <param name="ContainerVisualElements">Контейнер отображаемых элементов аудио устройств</param>
+//        /// <param name="Manager">Менеджер анимаций для элементов</param>
+//        /// <param name="ChangeDeviceHandler">Событие изменения аудио устройства</param>
+//        internal void UpdateVisualElementsFromStackPanel(StackPanel ContainerVisualElements,
+//            IELButtonBase.ActivateHandler ChangeDeviceHandler)
+//        {
+//            if (ManagerAnimation.IsEnabled)
+//            {
+//#warning Animation
+//                //DoubleAnimation animation = Manager.GetCloneAnimationElementFromType<DoubleAnimation>();
+//                //animation.To = 0d;
+//                //animation.Duration = TimeSpan.FromMilliseconds(600d);
+//                //animation.FillBehavior = FillBehavior.Stop;
+//                //animation.Completed += (sender, e) =>
+//                //{
+//                //    ContainerVisualElements.Opacity = 0d;
+//                //    SetDataDevices(in ContainerVisualElements, in Manager, in ChangeDeviceHandler);
+//                //    ManagerAnimation.AnimateTakingZeroTo(ContainerVisualElements, StackPanel.OpacityProperty,
+//                //        1d, TimeSpan.FromMilliseconds(600d));
+//                //};
+//                //ContainerVisualElements.BeginAnimation(StackPanel.OpacityProperty, animation);
+//            }
+//            else
+//            {
+//                ContainerVisualElements.Opacity = 0d;
+//                SetDataDevices(in ContainerVisualElements, in ChangeDeviceHandler);
+//                ContainerVisualElements.Opacity = 1d;
+//            }
+//        }
 
         /// <summary>
         /// Установить данные в контейнер
@@ -161,8 +161,8 @@ namespace OperPageLes.CORE.Audio
         /// <param name="ContainerVisualElements">Контейнер всех элементов устройств</param>
         /// <param name="Manager">Менеджер анимаций для элементов</param>
         /// <param name="ChangeDeviceHandler">Событие левого клика по объекту</param>
-        private static void SetDataDevices(in StackPanel ContainerVisualElements, in OPLAnimationManager? Manager,
-            in IELButtonBase.ActivateHandler ChangeDeviceHandler)
+        private static void SetDataDevices(in StackPanel ContainerVisualElements)
+            //in IELButtonBase.ActivateHandler ChangeDeviceHandler)
         {
             BASS_DEVICEINFO info;
             for (int i = 1; i < Bass.BASS_GetDeviceCount(); i++)
@@ -171,13 +171,12 @@ namespace OperPageLes.CORE.Audio
                 OPLCheckAudioDevice VisualDevice = new()
                 {
                     Margin = new(3d),
-                    ManagerAnimation = Manager,
                     IsEnabled = info.flags.HasFlag(BASSDeviceInfo.BASS_DEVICE_ENABLED),
                     IndexCurrentDevice = i,
                     Text = info.name,
                     //Activate = i == App.CurrentApp.SettingMainApplication.DeviceIndexActive,
                 };
-                VisualDevice.OnActivateMouseLeft += ChangeDeviceHandler;
+                //VisualDevice += ChangeDeviceHandler;
                 ContainerVisualElements.Children.Add(VisualDevice);
             }
         }

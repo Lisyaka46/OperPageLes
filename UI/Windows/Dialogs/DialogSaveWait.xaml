@@ -6,7 +6,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:local="clr-namespace:OperPageLes.UI.Windows.Dialogs"
     xmlns:Base="clr-namespace:OPLAPI.OIEL.UserElementsControl.Base;assembly=OPLAPI"
-    xmlns:OIEL="clr-namespace:OPLAPI.OIEL.UserElementsControl;assembly=OPLAPI"
+    xmlns:IEL="clr-namespace:LibraryIEL.UserElementsControl;assembly=LibraryIEL"
     Title="Сохранение..." Height="150" Width="450" ResizeMode="NoResize" WindowStartupLocation="CenterScreen" WindowStyle="None" AllowsTransparency="True" Topmost="True" UseLayoutRounding="True" ShowInTaskbar="False" SnapsToDevicePixels="True">
     <Base:OPLWindowBase.Resources>
         <ResourceDictionary Source="/CORE/Resources/VisualDictionary.xaml"/>
@@ -57,7 +57,7 @@
                         </Grid.RowDefinitions>
                         <Border x:Name="BorderIndicator" BorderBrush="#FF445856" BorderThickness="2,2,2,2" CornerRadius="5,5,5,5" Margin="0,0,3,3" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="35" Height="35" Padding="2,2,2,2">
                             <Grid>
-                                <OIEL:OPLVisualLoading x:Name="VisualLoading" BorderBrush="#FF445856"/>
+                                <IEL:IELVisualLoading x:Name="VisualLoading"/>
                                 <TextBlock x:Name="TextBlockTime" TextWrapping="Wrap" Text="00" TextAlignment="Center" FontFamily="{DynamicResource Tablon}" Grid.ColumnSpan="1" VerticalAlignment="Center" Padding="0,2,0,0" Grid.Column="1" FontSize="10"/>
                             </Grid>
                         </Border>

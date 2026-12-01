@@ -1,6 +1,5 @@
 ﻿using OperPageLes.CORE.Network;
 using OperPageLes.CORE.Struct;
-using OPLAPI.CORE.Animation;
 using OPLAPI.OIEL.CORE.Browser;
 using System.Diagnostics;
 using MouseButton = System.Windows.Input.MouseButton;
@@ -23,20 +22,6 @@ namespace OperPageLes.UI.Pages.Browser.BrowserPageNetwork
         /// </summary>
         private static PageNetworkChat SourcePageNetworkChat = new();
 
-        /// <summary>
-        /// Объект менеджера анимаций настроек OPL
-        /// </summary>
-        public override OPLAnimationManager? ManagerAnimation
-        {
-            get => base.ManagerAnimation;
-            set
-            {
-                base.ManagerAnimation = value;
-                SourcePageStackChats.ManagerAnimation = value;
-                SourcePageNetworkChat.ManagerAnimation = value;
-            }
-        }
-
         public PageNetwork()
         {
             InitializeComponent();
@@ -48,12 +33,12 @@ namespace OperPageLes.UI.Pages.Browser.BrowserPageNetwork
 
             SourcePageStackChats.SelectChat += SelectChat;
 
-            IELButtonChats.OnActivateMouseLeft += (sender, e) =>
+            IELButtonChats.BasicActivate += (sender, e) =>
             {
                 BackChatList();
             };
 
-            IELButtonFolderDownloads.OnActivateMouseLeft += (sender, e) =>
+            IELButtonFolderDownloads.BasicActivate += (sender, e) =>
             {
                 Process p = new();
                 p.StartInfo.FileName = "cmd.exe";
@@ -74,7 +59,7 @@ namespace OperPageLes.UI.Pages.Browser.BrowserPageNetwork
                 }
             };
 
-            PageControllerNetwork.NextElement(SourcePageStackChats);
+            //PageControllerNetwork.NextElement(SourcePageStackChats);
             IELButtonChats.IsEnabled = false;
             if (!PageStackChats.IsActiveListener)
                 SourcePageStackChats.OpenListener();
@@ -90,7 +75,7 @@ namespace OperPageLes.UI.Pages.Browser.BrowserPageNetwork
         /// </summary>
         private void BackChatList()
         {
-            PageControllerNetwork.NextElement(SourcePageStackChats, false);
+            //PageControllerNetwork.NextElement(SourcePageStackChats, false);
             SourcePageNetworkChat.SelectChatClear();
             IELButtonChats.IsEnabled = false;
         }
@@ -101,7 +86,7 @@ namespace OperPageLes.UI.Pages.Browser.BrowserPageNetwork
         /// <param name="chat">Чат</param>
         private void SelectChat(ref Chat chat)
         {
-            PageControllerNetwork.NextElement(SourcePageNetworkChat);
+            //PageControllerNetwork.NextElement(SourcePageNetworkChat);
             SourcePageNetworkChat.SelectChat(ref chat);
             IELButtonChats.IsEnabled = true;
         }

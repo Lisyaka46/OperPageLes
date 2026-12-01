@@ -1,23 +1,19 @@
 ﻿#region Link
-using CefSharp.DevTools.CSS;
-using IEL.CORE.Enums;
-using IEL.UserElementsControl;
+using LibraryIEL.CORE.Animation;
+using LibraryIEL.CORE.Enums;
 using LibraryIEL.CORE.Themes.Palettes;
+using LibraryIEL.UserElementsControl;
 using OperPageLes.CORE.Enums;
 using OperPageLes.CORE.Enums.Language;
-using OperPageLes.CORE.Objects;
 using OperPageLes.CORE.Settings.Struct;
 using OperPageLes.CORE.Struct;
 using OperPageLes.UI.Pages.ActionPanel;
 using OperPageLes.UI.Pages.ActionPanel.Other;
 using OperPageLes.UI.Pages.Browser;
-using OperPageLes.UI.Pages.Browser.InlayPages;
 using OperPageLes.UI.Windows.Dialogs;
-using OPLAPI.CORE.Animation;
 using OPLAPI.CORE.Browser;
 using OPLAPI.CORE.Internet;
 using OPLAPI.CORE.Language;
-using OPLAPI.OIEL.CORE.Browser;
 using OPLAPI.OIEL.UserElementsControl;
 using OPLAPI.OIEL.UserElementsControl.Base;
 using System.Diagnostics;
@@ -118,23 +114,6 @@ namespace OperPageLes.UI.Windows
         #endregion
 
         /// <summary>
-        /// Объект менеджера анимаций настроек OPL
-        /// </summary>
-        public override OPLAnimationManager? ManagerAnimation
-        {
-            get => base.ManagerAnimation;
-            set
-            {
-                base.ManagerAnimation = value;
-                SettingApp.ManagerAnimation = value;
-                PageNotificationApplication.ManagerAnimation = value;
-                VisualLoadingElement.ManagerAnimation = value;
-                App.CurrentApp.SourcePlayControl.UpdateVisualElementsFromStackPanel(PageAudioControlApplication.StackPanelAudioDevices,
-                    ManagerAnimation, PageAudioControlApplication.SetActiveDeviceOutput);
-            }
-        }
-
-        /// <summary>
         /// Асинхронный процесс обновления визуальных данных каждую секунду
         /// </summary>
         private DispatcherTimer DispatcherTimerVisualData;
@@ -198,7 +177,6 @@ namespace OperPageLes.UI.Windows
             TextBlockVersion.Text = App.CurrentApp.Version;
 
             App.LogWriteLine("...1");
-            VisualLoadingElement.ManagerAnimation = ManagerAnimation;
             VisualLoadingElement.Opacity = 0d;
             TextBlockCountLoadingProcess.Opacity = 0d;
 
@@ -230,12 +208,7 @@ namespace OperPageLes.UI.Windows
             App.GUIE_Message.HorizontalContentAlignment = System.Windows.HorizontalAlignment.Left;
             App.GUIE_Message.VerticalAlignment = VerticalAlignment.Top;
             App.GUIE_Message.VerticalContentAlignment = VerticalAlignment.Top;
-            App.GUIE_Message.OffsetUpDown = 6u;
-            App.GUIE_Message.OffsetLeftRight = 6u;
-            App.GUIE_Message.DefaultBackground = WnColor.FromRgb(197, 251, 228);
             App.GUIE_Message.FontSize = 14d;
-            App.GUIE_Message.RadiusDefault = 15u;
-            App.GUIE_Message.RadiusMagnite = 2u;
             System.Windows.Data.Binding SourceBinding = new()
             {
                 Mode = BindingMode.OneWay,
@@ -248,19 +221,16 @@ namespace OperPageLes.UI.Windows
 
             App.LogWriteLine($"Настройка \"{nameof(PageNotificationApplication)}\"...");
             #region PageNotificationApplication
-            PageNotificationApplication = new()
-            {
-                ManagerAnimation = ManagerAnimation,
-            };
+            PageNotificationApplication = new();
             NotificationIndicator.Opacity = App.CurrentApp.ApplicationNotifications.Count > 0 ? 1d : 0d;
             App.CurrentApp.AddNotification += (sender, e) =>
             {
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, NotificationIndicator, OpacityProperty,
+                ManagerAnimation.AnimateTakingZeroTo(NotificationIndicator, OpacityProperty,
                     1d, TimeSpan.FromMilliseconds(400d));
             };
             App.CurrentApp.ClearNotification += (sender, e) =>
             {
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, NotificationIndicator, OpacityProperty,
+                ManagerAnimation.AnimateTakingZeroTo(NotificationIndicator, OpacityProperty,
                     0d, TimeSpan.FromMilliseconds(400d));
             };
             #endregion
@@ -270,7 +240,7 @@ namespace OperPageLes.UI.Windows
             App.LogWriteLine($"Настройка \"{nameof(ImageLogoApplication)}\"...");
             #region ImageLogoApplication
             ImageLogoApplication.Source = StructDirectoryResources.GetResourceBitmap(nameof(OPRES.IconMainApplication));
-            ImageLogoApplication.OnActivateMouseLeft += (sender, e) =>
+            ImageLogoApplication.BasicActivate += (sender, e) =>
             {
                 DialogLicenseWindow License = new();
                 License.Show();
@@ -281,20 +251,20 @@ namespace OperPageLes.UI.Windows
             App.LogWriteLine($"Настройка \"{nameof(IELLangApplication)}\"...");
             #region IELLangApplication
             IELLangApplication.Source = StructDirectoryResources.GetResourceBitmap(nameof(OPRES.World));
-            IELLangApplication.OnActivateMouseLeft += async (sender, e) =>
+            IELLangApplication.BasicActivate += async (sender, e) =>
             {
                 if (App.GUIE_PanelAction.PanelActionActivate && App.GUIE_PanelAction.ActualVisualPage?.GetType() == typeof(PageLanguageController))
                 {
-                    App.GUIE_PanelAction.AnimationMovePanelAction(PositionAnimActionPanel.Cursor, OrientationPositionCursor.RightDown, false);
+                   // App.GUIE_PanelAction.AnimationMovePanelAction(PositionAnimActionPanel.Cursor, OrientationPositionCursor.RightDown, false);
                     return;
                 }
-                PageLanguageController Source = SourcePageLanguageController ?? new() { ManagerAnimation = ManagerAnimation };
-                App.GUIE_Message.CloseBorderInformation();
-                if (!App.GUIE_PanelAction.PanelActionActivate)
-                    App.GUIE_PanelAction.OpenPanelAction(IELLangApplication, Source,
-                    Orientation: OrientationPositionCursor.RightDown, DependencePointOnSize: false);
-                else App.GUIE_PanelAction.MoveNextObjectPage(IELLangApplication, Source,
-                    Orientation: OrientationPositionCursor.RightDown, DependencePointOnSize: false);
+                PageLanguageController Source = SourcePageLanguageController ?? new();
+                App.GUIE_Message.Close();
+                //if (!App.GUIE_PanelAction.PanelActionActivate)
+                //    App.GUIE_PanelAction.OpenPanelAction(IELLangApplication, Source,
+                //    Orientation: OrientationPositionCursor.RightDown, DependencePointOnSize: false);
+                //else App.GUIE_PanelAction.MoveNextObjectPage(IELLangApplication, Source,
+                //    Orientation: OrientationPositionCursor.RightDown, DependencePointOnSize: false);
                 if (SourcePageLanguageController == null)
                 {
                     SourcePageLanguageController = Source;
@@ -307,13 +277,13 @@ namespace OperPageLes.UI.Windows
             {
                 if (App.GUIE_PanelAction.ActualVisualPage?.GetType() != typeof(PageLanguageController))
                 {
-                    App.GUIE_Message.UsingBorderInformation(IELLangApplication, Lang.GetValue(LangUITranslate.LangTranslate),
-                        OrientationPositionCursor.RightUp);
+                    //App.GUIE_Message.OpenFrom(IELLangApplication, Lang.GetValue(LangUITranslate.LangTranslate),
+                    //    OrientationPositionCursor.RightUp);
                 }
             };
             IELLangApplication.MouseLeave += (sender, e) =>
             {
-                App.GUIE_Message.CloseBorderInformation();
+                //App.GUIE_Message.Close();
             };
             #endregion
             App.LogWriteLine("...Готово");
@@ -323,22 +293,20 @@ namespace OperPageLes.UI.Windows
             IELButtonTheme.Source = StructDirectoryResources.GetResourceBitmap(nameof(OPRES.Brush));
             IELButtonTheme.MouseHover += (sender, e) =>
             {
-                App.GUIE_Message.UsingBorderInformation(IELButtonTheme,
-                    Lang.GetValue(LangUITranslate.PersonalizationSetting),
-                    OrientationPositionCursor.LeftDown);
+                //App.GUIE_Message.OpenFrom(IELButtonTheme,
+                //    Lang.GetValue(LangUITranslate.PersonalizationSetting),
+                //    OrientationPositionCursor.LeftDown);
             };
             IELButtonTheme.MouseLeave += (sender, e) =>
             {
-                App.GUIE_Message.CloseBorderInformation();
+                //App.GUIE_Message.Close();
             };
-            IELButtonTheme.OnActivateMouseLeft += (sender, e) =>
+            IELButtonTheme.BasicActivate += (sender, e) =>
             {
                 if (App.CurrentApp.ThemeApp == null)
                 {
                     App.CurrentApp.ThemeApp = new()
                     {
-                        ManagerAnimation = ManagerAnimation,
-                        SourcePanelAction = App.GUIE_PanelAction
                     };
                     //App.CurrentApp.ThemeApp.LoadingThemes();
                 }
@@ -350,7 +318,7 @@ namespace OperPageLes.UI.Windows
             App.LogWriteLine($"Настройка \"{nameof(IELButtonCollapse)}\"...");
             #region IELButtonCollapse
             IELButtonCollapse.Source = StructDirectoryResources.GetResourceBitmap(nameof(OPRES.Collapse));
-            IELButtonCollapse.OnActivateMouseLeft += (sender, e) =>
+            IELButtonCollapse.BasicActivate += (sender, e) =>
             {
                 WindowState = WindowState.Minimized;
             };
@@ -360,7 +328,7 @@ namespace OperPageLes.UI.Windows
             App.LogWriteLine($"Настройка \"{nameof(IELButtonClose)}\"...");
             #region IELButtonClose
             IELButtonClose.Source = StructDirectoryResources.GetResourceBitmap(nameof(OPRES.Cross));
-            IELButtonClose.OnActivateMouseLeft += async (sender, e) =>
+            IELButtonClose.BasicActivate += async (sender, e) =>
             {
                 await App.CurrentApp.CloseApplication();
             };
@@ -369,18 +337,17 @@ namespace OperPageLes.UI.Windows
 
             App.LogWriteLine($"Настройка \"{nameof(IELButtonSettings)}\"...");
             #region IELButtonSettings
+            IELButtonSettings.Message = Lang.GetValue(LangUITranslate.ProgramSetting);
             IELButtonSettings.Source = StructDirectoryResources.GetResourceBitmap(nameof(OPRES.IconMainSettings));
             IELButtonSettings.MouseHover += (sender, e) =>
             {
-                App.GUIE_Message.UsingBorderInformation(IELButtonSettings,
-                    Lang.GetValue(LangUITranslate.ProgramSetting),
-                    OrientationPositionCursor.LeftDown);
+                App.GUIE_Message.OpenFrom(IELButtonSettings);
             };
             IELButtonSettings.MouseLeave += (sender, e) =>
             {
-                App.GUIE_Message.CloseBorderInformation();
+                App.GUIE_Message.Close();
             };
-            IELButtonSettings.OnActivateMouseLeft += (sender, e) =>
+            IELButtonSettings.BasicActivate += (sender, e) =>
             {
                 App.GUIE_Browser.ActivateCustomPageBrowser(App.CurrentApp.PageSettingApplication);
             };
@@ -392,7 +359,7 @@ namespace OperPageLes.UI.Windows
             IELButtonBack.IsEnabled = false;
             IELButtonBack.Margin = new(0, 5, 6, 0);
             IELButtonBack.Width = 0d;
-            IELButtonBack.OnActivateMouseLeft += (sender, e) =>
+            IELButtonBack.BasicActivate += (sender, e) =>
             {
                 if (App.GUIE_PanelAction.PanelActionActivate)
                     App.GUIE_PanelAction.ClosePanelAction(PositionAnimActionPanel.CenterObject);
@@ -404,18 +371,17 @@ namespace OperPageLes.UI.Windows
 
             App.LogWriteLine($"Настройка \"{nameof(IELOpenDataFolder)}\"...");
             #region IELOpenDataFolder
+            IELOpenDataFolder.Message = Lang.GetValue(LangUITranslate.MainDirectoryData);
             IELOpenDataFolder.Source = StructDirectoryResources.GetResourceBitmap(nameof(OPRES.Folder));
             IELOpenDataFolder.MouseEnter += (sender, e) =>
             {
-                App.GUIE_Message.UsingBorderInformation(IELOpenDataFolder,
-                    Lang.GetValue(LangUITranslate.MainDirectoryData),
-                    OrientationPositionCursor.LeftDown);
+                App.GUIE_Message.OpenFrom(IELOpenDataFolder);
             };
             IELOpenDataFolder.MouseLeave += (sender, e) =>
             {
-                App.GUIE_Message.CloseBorderInformation();
+                App.GUIE_Message.Close();
             };
-            IELOpenDataFolder.OnActivateMouseLeft += (sender, e) =>
+            IELOpenDataFolder.BasicActivate += (sender, e) =>
             {
                 Process p = new();
                 p.StartInfo.FileName = "cmd.exe";
@@ -434,7 +400,7 @@ namespace OperPageLes.UI.Windows
             App.LogWriteLine($"Настройка \"{nameof(IELButtonInstallAppPage)}\"...");
             #region IELButtonInstallAppPage
             IELButtonInstallAppPage.Source = StructDirectoryResources.GetResourceBitmap(nameof(OPRES.File));
-            IELButtonInstallAppPage.OnActivateMouseLeft += async (sender, e) =>
+            IELButtonInstallAppPage.BasicActivate += async (sender, e) =>
             {
                 OpenFileDialog dialog = new()
                 {
@@ -443,15 +409,14 @@ namespace OperPageLes.UI.Windows
                 dialog.ShowDialog();
                 await App.GUIE_Browser.AddAppPage(dialog.FileName);
             };
+            IELButtonInstallAppPage.Message = Lang.GetValue(LangUITranslate.InstallNewPageApp);
             IELButtonInstallAppPage.MouseEnter += (sender, e) =>
             {
-                App.GUIE_Message.UsingBorderInformation(IELButtonInstallAppPage,
-                    Lang.GetValue(LangUITranslate.InstallNewPageApp),
-                    OrientationPositionCursor.RightUp);
+                App.GUIE_Message.OpenFrom(IELButtonInstallAppPage);
             };
             IELButtonInstallAppPage.MouseLeave += (sender, e) =>
             {
-                App.GUIE_Message.CloseBorderInformation();
+                App.GUIE_Message.Close();
             };
             #endregion
             App.LogWriteLine("...Готово");
@@ -460,25 +425,24 @@ namespace OperPageLes.UI.Windows
             #region IELButtonAddLabel
             IELButtonAddLabel.Source = StructDirectoryResources.GetResourceBitmap(nameof(OPRES.Plus));
             IELButtonAddLabel.IsEnabled = false;
-            //IELButtonAddLabel.OnActivateMouseLeft += (sender, e) =>
+            //IELButtonAddLabel.BasicActivate += (sender, e) =>
             //{
             //    if (App.GUIE_Browser.MainPage == null) return;
             //    PageManagerAppPage AppPage = (PageManagerAppPage)App.GUIE_Browser.MainPage;
-            //    App.GUIE_Message.CloseBorderInformation();
+            //    App.GUIE_Message.Close();
             //    DialogGenLabel dialog = new();
             //    SourceLabelAction? Result = dialog.CreateLabel();
             //    if (Result == null) return;
             //    AppPage.AddLabel(Result);
             //};
+            IELButtonAddLabel.Message = Lang.GetValue(LangShortcutUITranslate.ShortcutCreateDescription);
             IELButtonAddLabel.MouseEnter += (sender, e) =>
             {
-                App.GUIE_Message.UsingBorderInformation(IELButtonAddLabel,
-                    Lang.GetValue(LangShortcutUITranslate.ShortcutCreateDescription),
-                    OrientationPositionCursor.RightUp);
+                App.GUIE_Message.OpenFrom(IELButtonAddLabel);
             };
             IELButtonAddLabel.MouseLeave += (sender, e) =>
             {
-                App.GUIE_Message.CloseBorderInformation();
+                App.GUIE_Message.Close();
             };
             #endregion
             App.LogWriteLine("...Готово");
@@ -486,7 +450,7 @@ namespace OperPageLes.UI.Windows
             App.LogWriteLine($"Настройка \"{nameof(IELButtonHomeBrowser)}\"...");
             #region IELButtonHomeBrowser
             IELButtonHomeBrowser.Source = StructDirectoryResources.GetResourceBitmap(nameof(OPRES.Home));
-            IELButtonHomeBrowser.OnActivateMouseLeft += (sender, e) =>
+            IELButtonHomeBrowser.BasicActivate += (sender, e) =>
             {
                 if (App.GUIE_PanelAction.PanelActionActivate)
                     App.GUIE_PanelAction.ClosePanelAction();
@@ -506,15 +470,14 @@ namespace OperPageLes.UI.Windows
             IELBlockInfoInternetConnection.SourceBackground.SetActiveSpecrum(
                         Connection.StateConnect ? SpectrumColor.Default : SpectrumColor.NotEnabled, false);
             TextBlockInternetConnectionMillisecond.Opacity = 0d;
+            IELBlockInfoInternetConnection.Message = Lang.GetValue(LangUITranslate.CurrentInternetConnection);
             IELBlockInfoInternetConnection.MouseEnter += (sender, e) =>
             {
-                App.GUIE_Message.UsingBorderInformation(IELBlockInfoInternetConnection,
-                    Lang.GetValue(LangUITranslate.CurrentInternetConnection),
-                    OrientationPositionCursor.RightUp);
+                App.GUIE_Message.OpenFrom(IELBlockInfoInternetConnection);
             };
             IELBlockInfoInternetConnection.MouseLeave += (sender, e) =>
             {
-                App.GUIE_Message.CloseBorderInformation();
+                App.GUIE_Message.Close();
             };
 
             App.LogWriteLine($"Настройка \"{nameof(IELBlockInfoInternetConnection)}.Connection\"...");
@@ -525,9 +488,9 @@ namespace OperPageLes.UI.Windows
                 {
                     if (!e)
                     {
-                        OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, TextBlockInternetConnectionMillisecond, OpacityProperty,
+                        ManagerAnimation.AnimateTakingZeroTo(TextBlockInternetConnectionMillisecond, OpacityProperty,
                             0d, TimeSpan.FromMilliseconds(400d));
-                        OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, IELBlockInfoInternetConnection, IELBlockInfoImage.PaddingProperty,
+                        ManagerAnimation.AnimateTakingZeroTo(IELBlockInfoInternetConnection, IELBlockInfoImage.PaddingProperty,
                             new Thickness(0d), TimeSpan.FromMilliseconds(400d));
                     }
                     IELBlockInfoInternetConnection.IsEnabled = e;
@@ -556,15 +519,14 @@ namespace OperPageLes.UI.Windows
                 Keybd_event(0x14, 0x45, 0x1 | 0x2, 0);
                 IELBlockInfoStateRegister.Text = !Console.CapsLock ? "а".ToUpper() : "a".ToLower();
             };
+            IELBlockInfoStateRegister.Message = Lang.GetValue(LangUITranslate.KeyboardCharacterCase);
             IELBlockInfoStateRegister.MouseEnter += (sender, e) =>
             {
-                App.GUIE_Message.UsingBorderInformation(IELBlockInfoStateRegister,
-                    Lang.GetValue(LangUITranslate.KeyboardCharacterCase),
-                    OrientationPositionCursor.RightUp);
+                App.GUIE_Message.OpenFrom(IELBlockInfoStateRegister);
             };
             IELBlockInfoStateRegister.MouseLeave += (sender, e) =>
             {
-                App.GUIE_Message.CloseBorderInformation();
+                App.GUIE_Message.Close();
             };
             #endregion
             App.LogWriteLine("...Готово");
@@ -576,15 +538,14 @@ namespace OperPageLes.UI.Windows
             {
                 IELBlockInfoCurrentLanguage.Text = e.NewLanguage.NativeName[..3].ToUpper();
             };
+            IELBlockInfoCurrentLanguage.Message = Lang.GetValue(LangUITranslate.CurrentKeyboardLayout);
             IELBlockInfoCurrentLanguage.MouseEnter += (sender, e) =>
             {
-                App.GUIE_Message.UsingBorderInformation(IELBlockInfoCurrentLanguage,
-                    Lang.GetValue(LangUITranslate.CurrentKeyboardLayout),
-                    OrientationPositionCursor.RightUp);
+                App.GUIE_Message.OpenFrom(IELBlockInfoCurrentLanguage);
             };
             IELBlockInfoCurrentLanguage.MouseLeave += (sender, e) =>
             {
-                App.GUIE_Message.CloseBorderInformation();
+                App.GUIE_Message.Close();
             };
             #endregion
             App.LogWriteLine("...Готово");
@@ -593,23 +554,22 @@ namespace OperPageLes.UI.Windows
             #region IELBlockInfoVolume
             PageAudioControlApplication = new();
             IELBlockInfoVolume.Source = StructDirectoryResources.GetResourceBitmap(nameof(OPRES.Volume));
+            IELBlockInfoVolume.Message = Lang.GetValue(LangUITranslate.AudioСontrol);
             IELBlockInfoVolume.MouseHover += (sender, e) =>
             {
                 if (App.GUIE_PanelAction.PanelActionActivate && App.GUIE_PanelAction.ActualVisualPage is PageAudioControl) return;
-                App.GUIE_Message.UsingBorderInformation(IELBlockInfoVolume,
-                    Lang.GetValue(LangUITranslate.AudioСontrol),
-                    OrientationPositionCursor.RightUp);
+                App.GUIE_Message.OpenFrom(IELBlockInfoVolume);
             };
             IELBlockInfoVolume.MouseLeave += (sender, e) =>
             {
-                App.GUIE_Message.CloseBorderInformation();
+                App.GUIE_Message.Close();
             };
             IELBlockInfoVolume.MouseRightButtonUp += (sender, e) =>
             {
-                App.GUIE_Message.CloseBorderInformation();
-                App.GUIE_PanelAction.UsingPanelAction(IELBlockInfoVolume, PageAudioControlApplication,
-                    Orientation: OrientationPositionCursor.RightUp,
-                    DependencePointOnSize: false);
+                App.GUIE_Message.Close();
+                //App.GUIE_PanelAction.UsingPanelAction(IELBlockInfoVolume, PageAudioControlApplication,
+                //    Orientation: OrientationPositionCursor.RightUp,
+                //    DependencePointOnSize: false);
             };
             IELBlockInfoVolume.MouseLeftButtonUp += (sender, e) =>
             {
@@ -632,20 +592,18 @@ namespace OperPageLes.UI.Windows
             BorderIndicator.MouseEnter += (sender, e) =>
             {
                 if (App.GUIE_PanelAction.PanelActionActivate && App.GUIE_PanelAction.ActualVisualPage is PageNotificationManager) return;
-                App.GUIE_Message.UsingBorderInformation(BorderIndicator,
-                    Lang.GetValue(LangUITranslate.NotificationManager),
-                    OrientationPositionCursor.LeftUp);
+                //App.GUIE_Message.OpenFrom(BorderIndicator);
             };
             BorderIndicator.MouseLeave += (sender, e) =>
             {
-                App.GUIE_Message.CloseBorderInformation();
+                //App.GUIE_Message.Close();
             };
             BorderIndicator.MouseRightButtonUp += (sender, e) =>
             {
-                App.GUIE_Message.CloseBorderInformation();
-                App.GUIE_PanelAction.UsingPanelAction(BorderIndicator, PageNotificationApplication,
-                    Orientation: OrientationPositionCursor.LeftUp,
-                    DependencePointOnSize: false);
+                App.GUIE_Message.Close();
+                //App.GUIE_PanelAction.UsingPanelAction(BorderIndicator, PageNotificationApplication,
+                //    Orientation: OrientationPositionCursor.LeftUp,
+                //    DependencePointOnSize: false);
             };
             #endregion
             App.LogWriteLine("...Готово");
@@ -697,13 +655,11 @@ namespace OperPageLes.UI.Windows
                 if (sender == null) return;
                 OPLInlay Source = (OPLInlay)sender;
                 if (e.Description.Length > 0)
-                    App.GUIE_Message.UsingBorderInformation(Source, e.Description,
-                        OrientationPositionCursor.Auto);
+                    App.GUIE_Message.OpenFrom(Source);
             };
             e.MouseLeave += (sender, e) =>
             {
-                if (App.GUIE_Message.FlagMessage)
-                    App.GUIE_Message.CloseBorderInformation();
+                App.GUIE_Message.Close();
             };
             e.Closed += (sender, e) =>
             {
@@ -776,9 +732,9 @@ namespace OperPageLes.UI.Windows
         private void Enable_IELButtonBack()
         {
             IELButtonBack.IsEnabled = true;
-            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, IELButtonBack, WidthProperty,
+            ManagerAnimation.AnimateTakingZeroTo(IELButtonBack, WidthProperty,
                 80d, TimeSpan.FromMilliseconds(400d));
-            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, IELButtonBack, MarginProperty,
+            ManagerAnimation.AnimateTakingZeroTo(IELButtonBack, MarginProperty,
                 new Thickness(5d, 5d, 6d, 5d), TimeSpan.FromMilliseconds(400d));
         }
 
@@ -788,9 +744,9 @@ namespace OperPageLes.UI.Windows
         private void Disable_IELButtonBack()
         {
             IELButtonBack.IsEnabled = false;
-            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, IELButtonBack, WidthProperty,
+            ManagerAnimation.AnimateTakingZeroTo(IELButtonBack, WidthProperty,
                 0d, TimeSpan.FromMilliseconds(400d));
-            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, IELButtonBack, MarginProperty,
+            ManagerAnimation.AnimateTakingZeroTo(IELButtonBack, MarginProperty,
                 new Thickness(0d, 5d, 6d, 0d), TimeSpan.FromMilliseconds(400d));
         }
         #endregion
@@ -833,8 +789,8 @@ namespace OperPageLes.UI.Windows
                 //    BeginRotateBorder();
                 //    IsVisualLoagingProcessInBorder = true;
                 //}
-                VisualLoadingElement.OpenLoading();
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, TextBlockCountLoadingProcess,
+                VisualLoadingElement.IsLoading = true;
+                ManagerAnimation.AnimateTakingZeroTo(TextBlockCountLoadingProcess,
                     OpacityProperty, 1d, TimeSpan.FromMilliseconds(400d));
             }
             CountLoadingProcesses++;
@@ -857,8 +813,8 @@ namespace OperPageLes.UI.Windows
                     EndRotateBorder();
                     IsVisualLoagingProcessInBorder = false;
                 }
-                VisualLoadingElement.CloseLoading();
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, TextBlockCountLoadingProcess,
+                VisualLoadingElement.IsLoading = false;
+                ManagerAnimation.AnimateTakingZeroTo(TextBlockCountLoadingProcess,
                     OpacityProperty, 0d, TimeSpan.FromMilliseconds(400d));
             }
         }
@@ -869,15 +825,15 @@ namespace OperPageLes.UI.Windows
         /// </summary>
         private void BeginRotateBorder()
         {
-            if (ManagerAnimation != null)
+            if (ManagerAnimation.IsEnabled)
             {
-                DoubleAnimation animation = ManagerAnimation.GetCloneAnimationElementFromType<DoubleAnimation>();
-                animation.From = 0d;
-                animation.To = 3600d;
-                animation.RepeatBehavior = RepeatBehavior.Forever;
-                animation.EasingFunction = null;
-                animation.Duration = TimeSpan.FromMilliseconds(30000d);
-                RotateMainWindowBackground.BeginAnimation(RotateTransform.AngleProperty, animation);
+                //DoubleAnimation animation = ManagerAnimation.GetCloneAnimationElementFromType<DoubleAnimation>();
+                //animation.From = 0d;
+                //animation.To = 3600d;
+                //animation.RepeatBehavior = RepeatBehavior.Forever;
+                //animation.EasingFunction = null;
+                //animation.Duration = TimeSpan.FromMilliseconds(30000d);
+                //RotateMainWindowBackground.BeginAnimation(RotateTransform.AngleProperty, animation);
             }
         }
 
@@ -887,13 +843,13 @@ namespace OperPageLes.UI.Windows
         /// <param name="FromValue">Стартовое значение анимирования</param>
         private void EndRotateBorder(int FullCountRotate = 1)
         {
-            if (ManagerAnimation != null)
+            if (ManagerAnimation.IsEnabled)
             {
-                DoubleAnimation animation = ManagerAnimation.GetCloneAnimationElementFromType<DoubleAnimation>();
-                animation.From = RotateMainWindowBackground.Angle % 360;
-                animation.To = 361d * FullCountRotate;
-                animation.Duration = TimeSpan.FromMilliseconds(3200d);
-                RotateMainWindowBackground.BeginAnimation(RotateTransform.AngleProperty, animation);
+                //DoubleAnimation animation = ManagerAnimation.GetCloneAnimationElementFromType<DoubleAnimation>();
+                //animation.From = RotateMainWindowBackground.Angle % 360;
+                //animation.To = 361d * FullCountRotate;
+                //animation.Duration = TimeSpan.FromMilliseconds(3200d);
+                //RotateMainWindowBackground.BeginAnimation(RotateTransform.AngleProperty, animation);
             }
         }
         #endregion
@@ -944,7 +900,7 @@ namespace OperPageLes.UI.Windows
             }
             else
             {
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, ImageMenu,
+                ManagerAnimation.AnimateTakingZeroTo(ImageMenu,
                     ImageBrush.OpacityProperty, 0d, TimeSpan.FromMilliseconds(2300d));
             }
         }
@@ -957,13 +913,13 @@ namespace OperPageLes.UI.Windows
         {
             ImageMenu.ImageSource = bitmap;
 
-            OPLAnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, ImageMenu, ImageBrush.ViewboxProperty,
+            ManagerAnimation.AnimateTakingZeroFromTo(ImageMenu, ImageBrush.ViewboxProperty,
                 new Rect(0.025d, 0.025d, 0.95d, 0.95d), new Rect(0d, 0d, 1d, 1d), TimeSpan.FromMilliseconds(2300d));
-            OPLAnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, ImageMenu, MarginProperty,
+            ManagerAnimation.AnimateTakingZeroFromTo(ImageMenu, MarginProperty,
                 new Thickness(-4d), new Thickness(0d), TimeSpan.FromMilliseconds(2300d));
-            OPLAnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, ImageMenu, ImageBrush.OpacityProperty,
+            ManagerAnimation.AnimateTakingZeroFromTo(ImageMenu, ImageBrush.OpacityProperty,
                 0d, 1d, TimeSpan.FromMilliseconds(1500d));
-            OPLAnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, ImageMenu, OpacityProperty,
+            ManagerAnimation.AnimateTakingZeroFromTo(ImageMenu, OpacityProperty,
                 0d, 1d, TimeSpan.FromMilliseconds(2300d));
         }
 
@@ -971,10 +927,10 @@ namespace OperPageLes.UI.Windows
         {
             if (IELBlockInfoInternetConnection.IsEnabled)
             {
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, TextBlockInternetConnectionMillisecond, OpacityProperty,
+                ManagerAnimation.AnimateTakingZeroTo(TextBlockInternetConnectionMillisecond, OpacityProperty,
                     Value ? 1d : 0d, TimeSpan.FromMilliseconds(400d));
             }
-            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, IELBlockInfoInternetConnection, IELBlockInfoImage.PaddingProperty,
+            ManagerAnimation.AnimateTakingZeroTo(IELBlockInfoInternetConnection, IELBlockInfoImage.PaddingProperty,
                     Value ? new Thickness(0d, 0d, 0d, 7d) : new Thickness(0d), TimeSpan.FromMilliseconds(400d));
         }
         #endregion
@@ -988,7 +944,7 @@ namespace OperPageLes.UI.Windows
         {
             ((SolidColorBrush)BorderColorMain.BorderBrush).Color = Color;
             BorderColorMain.BorderBrush.BeginAnimation(SolidColorBrush.ColorProperty, null);
-            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, BorderColorMain.BorderBrush, SolidColorBrush.ColorProperty,
+            ManagerAnimation.AnimateTakingZeroTo(BorderColorMain.BorderBrush, SolidColorBrush.ColorProperty,
                 Colors.Black, TimeSpan.FromMilliseconds(1300d));
         }
         #endregion

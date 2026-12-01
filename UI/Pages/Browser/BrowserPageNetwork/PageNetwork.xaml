@@ -5,7 +5,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:Base="clr-namespace:OPLAPI.OIEL.CORE.Browser;assembly=OPLAPI"
-    xmlns:IEL="clr-namespace:IEL.UserElementsControl;assembly=LibraryIEL"
+    xmlns:IEL="clr-namespace:LibraryIEL.UserElementsControl;assembly=LibraryIEL"
     xmlns:OIEL="clr-namespace:OPLAPI.OIEL.UserElementsControl;assembly=OPLAPI"
     xmlns:local="clr-namespace:OperPageLes.UI.Pages.Browser.BrowserPageNetwork"
     mc:Ignorable="d" d:DesignHeight="580.454" d:DesignWidth="707.727" Margin="5,5,5,5" Title="Сеть">
@@ -23,13 +23,13 @@
                         <ColumnDefinition/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <IEL:IELButtonImage x:Name="IELButtonChats" CornerRadius="5,5,5,5" FontFamily="{DynamicResource Bree CYR var}" Margin="5,5,5,5" FontSize="14" MarginViewBox="10,6,10,6" CornerRadiusGuides="7.6,7.6,7.6,7.6" Grid.ColumnSpan="1"/>
-                    <IEL:IELButtonText x:Name="IELButtonProfile" CornerRadius="5,5,5,5" FontFamily="{DynamicResource Bree CYR var}" Text="Ваш профиль" Margin="5,5,5,5" FontSize="14" MarginViewBox="5,6,5,6" IsEnabled="False" Grid.ColumnSpan="1" Grid.Column="1"/>
-                    <IEL:IELButtonImage x:Name="IELButtonFolderDownloads" CornerRadius="5,5,5,5" FontFamily="{DynamicResource Bree CYR var}" Margin="5,5,5,5" FontSize="14" MarginViewBox="10,6,10,6" CornerRadiusGuides="7.6,7.6,7.6,7.6" Grid.ColumnSpan="1" Grid.Column="3"/>
+                    <IEL:IELButtonImage x:Name="IELButtonChats" CornerRadius="5,5,5,5" FontFamily="{DynamicResource Bree CYR var}" Margin="5,5,5,5" FontSize="14" Grid.ColumnSpan="1"/>
+                    <IEL:IELButtonText x:Name="IELButtonProfile" CornerRadius="5,5,5,5" FontFamily="{DynamicResource Bree CYR var}" Text="Ваш профиль" Margin="5,5,5,5" FontSize="14" IsEnabled="False" Grid.ColumnSpan="1" Grid.Column="1"/>
+                    <IEL:IELButtonImage x:Name="IELButtonFolderDownloads" CornerRadius="5,5,5,5" FontFamily="{DynamicResource Bree CYR var}" Margin="5,5,5,5" FontSize="14" Grid.ColumnSpan="1" Grid.Column="3"/>
                 </Grid>
             </Border>
             <Grid Grid.Row="1">
-                <IEL:IELContentController x:Name="PageControllerNetwork" LeftAnimateSwitch="-20,5,20,5" RightAnimateSwitch="20,5,-20,5">
+                <IEL:IELContentController x:Name="PageControllerNetwork">
 
                 </IEL:IELContentController>
             </Grid>

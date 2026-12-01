@@ -1,12 +1,7 @@
-﻿using OperPageLes.CORE.Enums.Theme;
+﻿using LibraryIEL.CORE.Animation;
 using OperPageLes.CORE.Struct;
-using OPLAPI.CORE.Animation;
-using OPLAPI.CORE.Interfaces;
-using OPLAPI.OIEL.UserElementsControl;
 using OPLAPI.OIEL.UserElementsControl.Base;
-using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using OPRES = OperPageLes.Properties.Resources;
 
@@ -15,29 +10,12 @@ namespace OperPageLes.UI.Pages.Settings
     /// <summary>
     /// Логика взаимодействия для PageGeneral.xaml
     /// </summary>
-    public partial class PageGeneralSetting : Page, IOPLAnimate
+    public partial class PageGeneralSetting : Page
     {
         /// <summary>
         /// Размер буфера из настроек
         /// </summary>
         private readonly int OriginalSizeBuffer = -1;
-
-        private OPLAnimationManager? _ManagerAnimation;
-        /// <summary>
-        /// Объект менеджера анимаций настроек OPL
-        /// </summary>
-        public OPLAnimationManager? ManagerAnimation
-        {
-            get => _ManagerAnimation;
-            set
-            {
-                _ManagerAnimation = value;
-                CheckBoxInternetConnectionMillisecond.ManagerAnimation = value;
-                CheckBoxLoadingBorderVisualizate.ManagerAnimation = value;
-                CheckBoxUsePageBrowser.ManagerAnimation = value;
-                CheckBoxUseOnlyCreatePageBrowser.ManagerAnimation = value;
-            }
-        }
 
         internal PageGeneralSetting()
         {
@@ -86,7 +64,7 @@ namespace OperPageLes.UI.Pages.Settings
                         break;
                 }
             };
-            IELButtonDialogDirectoryFile.OnActivateMouseLeft += (sender, e) =>
+            IELButtonDialogDirectoryFile.BasicActivate += (sender, e) =>
             {
                 System.Windows.Forms.OpenFileDialog dialog = new()
                 {
@@ -104,13 +82,13 @@ namespace OperPageLes.UI.Pages.Settings
                 };
                 dialog.ShowDialog();
             };
-            IELButtonSetTextClipboard.OnActivateMouseLeft += (sender, e) =>
+            IELButtonSetTextClipboard.BasicActivate += (sender, e) =>
             {
                 SetImageUriValue(System.Windows.Clipboard.GetText());
             };
-            IELButtonClearImage.OnActivateMouseLeft += (sender, e) =>
+            IELButtonClearImage.BasicActivate += (sender, e) =>
             {
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, ImageBackground, OpacityProperty,
+                ManagerAnimation.AnimateTakingZeroTo(ImageBackground, OpacityProperty,
                     0d, TimeSpan.FromMilliseconds(2000d));
                 IELTextBoxDirectoryBackground.Text = string.Empty;
                 IELButtonClearImage.IsEnabled = false;
@@ -130,29 +108,30 @@ namespace OperPageLes.UI.Pages.Settings
                 TextBlockSliderBufferSize.Text = e.NewValue.ToString();
                 if (RowDefinitionBufferSize.MaxHeight != (e.NewValue != OriginalSizeBuffer ? RowDefinitionBufferSize.Height.Value : RowDefinitionBufferSize.MinHeight))
                 {
-                    if (ManagerAnimation != null)
-                    {
-                        DoubleAnimation animation = ManagerAnimation.GetCloneAnimationElementFromType<DoubleAnimation>();
-                        animation.BeginTime = TimeSpan.FromMilliseconds(BorderSettingBufferSize.Opacity != 0d && BorderSettingBufferSize.Opacity != 1d ? 0d : 130d);
-                        animation.Duration = TimeSpan.FromMilliseconds(1200d);
-                        animation.To = e.NewValue != OriginalSizeBuffer ? RowDefinitionBufferSize.Height.Value : RowDefinitionBufferSize.MinHeight;
-                        Storyboard storyboard = new();
-                        storyboard.Children.Add(animation);
-                        Storyboard.SetTarget(animation, RowDefinitionBufferSize);
-                        Storyboard.SetTargetProperty(animation, new PropertyPath("(RowDefinition.MaxHeight)"));
-                        storyboard.Begin();
+#warning Animation
+                    //if (ManagerAnimation.IsEnabled)
+                    //{
+                    //    DoubleAnimation animation = ManagerAnimation.GetCloneAnimationElementFromType<DoubleAnimation>();
+                    //    animation.BeginTime = TimeSpan.FromMilliseconds(BorderSettingBufferSize.Opacity != 0d && BorderSettingBufferSize.Opacity != 1d ? 0d : 130d);
+                    //    animation.Duration = TimeSpan.FromMilliseconds(1200d);
+                    //    animation.To = e.NewValue != OriginalSizeBuffer ? RowDefinitionBufferSize.Height.Value : RowDefinitionBufferSize.MinHeight;
+                    //    Storyboard storyboard = new();
+                    //    storyboard.Children.Add(animation);
+                    //    Storyboard.SetTarget(animation, RowDefinitionBufferSize);
+                    //    Storyboard.SetTargetProperty(animation, new PropertyPath("(RowDefinition.MaxHeight)"));
+                    //    storyboard.Begin();
 
-                        animation.To = e.NewValue != OriginalSizeBuffer ? 1d : 0d;
-                        BorderSettingBufferSize.BeginAnimation(OpacityProperty, animation);
-                    }
-                    else
-                    {
-                        RowDefinitionBufferSize.MaxHeight = e.NewValue != OriginalSizeBuffer ? RowDefinitionBufferSize.Height.Value : RowDefinitionBufferSize.MinHeight;
-                        BorderSettingBufferSize.Opacity = e.NewValue != OriginalSizeBuffer ? 1d : 0d;
-                    }
+                    //    animation.To = e.NewValue != OriginalSizeBuffer ? 1d : 0d;
+                    //    BorderSettingBufferSize.BeginAnimation(OpacityProperty, animation);
+                    //}
+                    //else
+                    //{
+                    //    RowDefinitionBufferSize.MaxHeight = e.NewValue != OriginalSizeBuffer ? RowDefinitionBufferSize.Height.Value : RowDefinitionBufferSize.MinHeight;
+                    //    BorderSettingBufferSize.Opacity = e.NewValue != OriginalSizeBuffer ? 1d : 0d;
+                    //}
                 }
             };
-            IELButtonTextClearValue.OnActivateMouseLeft += (sender, e) =>
+            IELButtonTextClearValue.BasicActivate += (sender, e) =>
             {
                 SliderBufferSize.Value = OriginalSizeBuffer;
                 //App.CurrentApp.SettingMainApplication.BufferSize.Value = OriginalSizeBuffer;
@@ -165,7 +144,7 @@ namespace OperPageLes.UI.Pages.Settings
             #endregion
 
             #region MillisecondInternetConnection
-            CheckBoxInternetConnectionMillisecond.ImageOpacityTexture = StructDirectoryResources.GetResourceBitmap(nameof(OPRES.Wifi));
+            CheckBoxInternetConnectionMillisecond.CheckedTexture = StructDirectoryResources.GetResourceBitmap(nameof(OPRES.Wifi));
             //CheckBoxInternetConnectionMillisecond.IsChecked = App.CurrentApp.SettingMainApplication.MillisecondInternetConnection;
             //CheckBoxInternetConnectionMillisecond.IsCheckedChanged += (sender, e) =>
             //{
@@ -199,19 +178,19 @@ namespace OperPageLes.UI.Pages.Settings
             #endregion
 
             #region UseOpenLinkInPageBrowser
-            CheckBoxUsePageBrowser.ImageOpacityTexture = StructDirectoryResources.GetResourceBitmap(nameof(OPRES.World));
+            //CheckBoxUsePageBrowser.CheckedTexture = StructDirectoryResources.GetResourceBitmap(nameof(OPRES.World));
             //CheckBoxUsePageBrowser.IsChecked = App.CurrentApp.SettingMainApplication.UseOpenLinkInPageBrowser;
             //CheckBoxUsePageBrowser.IsCheckedChanged += (sender, e) =>
             //{
             //    App.CurrentApp.SettingMainApplication.UseOpenLinkInPageBrowser.Value = e;
-            //    OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, CheckBoxUseOnlyCreatePageBrowser, OpacityProperty,
+            //    ManagerAnimation.AnimateTakingZeroTo(CheckBoxUseOnlyCreatePageBrowser, OpacityProperty,
             //        e ? 1d : 0.4d, TimeSpan.FromMilliseconds(300d));
             //};
             #endregion
 
             #region UseOnlyCreatePageWebBrowser
-            CheckBoxUseOnlyCreatePageBrowser.Opacity = CheckBoxUsePageBrowser.IsChecked ? 1d : 0.4d;
-            CheckBoxUseOnlyCreatePageBrowser.ImageOpacityTexture = StructDirectoryResources.GetResourceBitmap(nameof(OPRES.NewElement));
+            //CheckBoxUseOnlyCreatePageBrowser.Opacity = CheckBoxUsePageBrowser.IsChecked ? 1d : 0.4d;
+            CheckBoxUseOnlyCreatePageBrowser.CheckedTexture = StructDirectoryResources.GetResourceBitmap(nameof(OPRES.NewElement));
             //CheckBoxUseOnlyCreatePageBrowser.IsChecked = App.CurrentApp.SettingMainApplication.UseOnlyCreatePageWebBrowser;
             //CheckBoxUseOnlyCreatePageBrowser.IsCheckedChanged += (sender, e) =>
             //{
@@ -230,23 +209,23 @@ namespace OperPageLes.UI.Pages.Settings
             try
             {
                 BitmapImage image = new(new Uri(Uri, UriKind.RelativeOrAbsolute));
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, ImageErrorBitmapBackground, OpacityProperty,
+                ManagerAnimation.AnimateTakingZeroTo(ImageErrorBitmapBackground, OpacityProperty,
                     0d, TimeSpan.FromMilliseconds(100d));
                 if (image.PixelWidth > 0 && image.PixelHeight > 0)
                 {
                     IELTextBoxDirectoryBackground.Text = Uri;
                     ImageBackground.Source = image;
-                    OPLWindowBase.AnimateBlurEffect(ManagerAnimation, BlurEffectImageBackground, 10u, 2000d);
+                    OPLWindowBase.AnimateBlurEffect(BlurEffectImageBackground, 10u, 2000d);
                     IELButtonClearImage.IsEnabled = true;
                     //App.CurrentApp.SettingMainApplication.PathMenuImage.Value = Uri;
 
-                    OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, ImageBackground, OpacityProperty,
+                    ManagerAnimation.AnimateTakingZeroTo(ImageBackground, OpacityProperty,
                         0.6d, TimeSpan.FromMilliseconds(1000d));
                 }
             }
             catch
             {
-                OPLAnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, TextBlockFailedImageSetup, OpacityProperty,
+                ManagerAnimation.AnimateTakingZeroFromTo(TextBlockFailedImageSetup, OpacityProperty,
                     1d, 0d, TimeSpan.FromMilliseconds(5000d));
             }
         }

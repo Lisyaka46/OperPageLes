@@ -1,10 +1,9 @@
-﻿using LibraryPackKey.CORE;
+﻿using LibraryIEL.CORE.Animation;
+using LibraryPackKey.CORE;
 using OperPageLes.CORE.Struct;
-using OPLAPI.CORE.Animation;
 using OPLAPI.OIEL.UserElementsControl.Base;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Animation;
 using OPRES = OperPageLes.Properties.Resources;
 
 namespace OperPageLes.UI.Windows.Dialogs
@@ -30,25 +29,25 @@ namespace OperPageLes.UI.Windows.Dialogs
             TextBlockPack.Foreground = new SolidColorBrush(Colors.Black);
             IELTextBoxKey.Text = string.Empty;
 
-            IELButtonCopyPack.OnActivateMouseLeft += (sender, e) =>
+            IELButtonCopyPack.BasicActivate += (sender, e) =>
             {
                 System.Windows.Forms.Clipboard.SetText(TextBlockPack.Text);
-                OPLAnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, TextBlockPack.Foreground, SolidColorBrush.ColorProperty,
+                ManagerAnimation.AnimateTakingZeroFromTo(TextBlockPack.Foreground, SolidColorBrush.ColorProperty,
                     System.Windows.Media.Color.FromArgb(255, 0, 255, 0), Colors.Black, TimeSpan.FromMilliseconds(1000d));
             };
-            IELButtonUpdatePack.OnActivateMouseLeft += (sender, e) =>
+            IELButtonUpdatePack.BasicActivate += (sender, e) =>
             {
                 Pack = StructPack.NowPack;
                 TextBlockPack.Text = Pack.StringPack;
             };
-            IELButtonCancel.OnActivateMouseLeft += (sender, e) =>
+            IELButtonCancel.BasicActivate += (sender, e) =>
             {
                 DialogResult Result = System.Windows.Forms.MessageBox.Show(
                     "При отмене ввода ключа приложение закроется.\nВы уперены что хотите выйти?", "Подтверждение действия",
                     MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
                 if (Result == System.Windows.Forms.DialogResult.Yes) Close();
             };
-            IELButtonInput.OnActivateMouseLeft += (sender, e) =>
+            IELButtonInput.BasicActivate += (sender, e) =>
             {
                 CompleteInputKey();
             };
@@ -71,25 +70,21 @@ namespace OperPageLes.UI.Windows.Dialogs
         /// Открыть окно добавления ключа
         /// </summary>
         /// <returns>Состояние успешности проверки валидности ключа</returns>
-        internal PackKey? SetKeyValid(in OPLAnimationManager? Manager = null)
+        internal PackKey? SetKeyValid()
         {
-            ManagerAnimation = Manager;
             TextBlockPack.Text = Pack.StringPack;
             Keyboard.PrimaryDevice.ClearFocus();
-            if (ManagerAnimation != null)
-            {
-                TimeSpan SpanMiddle = TimeSpan.FromSeconds(2.5d);
-                OPLAnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, this, OpacityProperty,
-                    0d, 1d, SpanMiddle);
-                OPLAnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, SourceScaleTransform, ScaleTransform.ScaleXProperty,
-                    0.1d, 1d, SpanMiddle * 1.6d);
-                OPLAnimationManager.AnimateTakingZeroFromTo(ManagerAnimation,SourceScaleTransform, ScaleTransform.ScaleYProperty,
-                    0.1d, 1d, SpanMiddle * 1.6d);
-                OPLAnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, SourceSkewTransform, SkewTransform.AngleYProperty,
-                    80d, 0d, SpanMiddle);
-                OPLAnimationManager.AnimateTakingZeroFromTo(ManagerAnimation, SourceRotateTransform, RotateTransform.AngleProperty,
-                    -90d, 0d, SpanMiddle / 1.4d);
-            }
+            TimeSpan SpanMiddle = TimeSpan.FromSeconds(2.5d);
+            ManagerAnimation.AnimateTakingZeroFromTo(this, OpacityProperty,
+                0d, 1d, SpanMiddle);
+            ManagerAnimation.AnimateTakingZeroFromTo(SourceScaleTransform, ScaleTransform.ScaleXProperty,
+                0.1d, 1d, SpanMiddle * 1.6d);
+            ManagerAnimation.AnimateTakingZeroFromTo(SourceScaleTransform, ScaleTransform.ScaleYProperty,
+                0.1d, 1d, SpanMiddle * 1.6d);
+            ManagerAnimation.AnimateTakingZeroFromTo(SourceSkewTransform, SkewTransform.AngleYProperty,
+                80d, 0d, SpanMiddle);
+            ManagerAnimation.AnimateTakingZeroFromTo(SourceRotateTransform, RotateTransform.AngleProperty,
+                -90d, 0d, SpanMiddle / 1.4d);
             App.LogWriteLine("Открытие диалога");
             ShowDialog();
             return ResultKey;
@@ -103,27 +98,27 @@ namespace OperPageLes.UI.Windows.Dialogs
             try
             {
                 ResultKey = PackKey.GenKey(Pack, IELTextBoxKey.Text);
-                if (ManagerAnimation != null)
+                if (ManagerAnimation.IsEnabled)
                 {
                     TimeSpan SpanMiddle = TimeSpan.FromSeconds(1d);
-                    OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, this, OpacityProperty,
+                    ManagerAnimation.AnimateTakingZeroTo(this, OpacityProperty,
                         0d, SpanMiddle);
-                    DoubleAnimation animation = ManagerAnimation.GetCloneAnimationElementFromType<DoubleAnimation>();
-                    animation.Duration = SpanMiddle * 1.1d;
-                    animation.To = 0.1;
-                    animation.FillBehavior = FillBehavior.Stop;
-                    animation.Completed += (sender, e) =>
-                    {
-                        Close();
-                    };
-                    SourceScaleTransform.BeginAnimation(ScaleTransform.ScaleXProperty, animation);
-                    OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, SourceScaleTransform, ScaleTransform.ScaleYProperty,
+                    //DoubleAnimation animation = ManagerAnimation.GetCloneAnimationElementFromType<DoubleAnimation>();
+                    //animation.Duration = SpanMiddle * 1.1d;
+                    //animation.To = 0.1;
+                    //animation.FillBehavior = FillBehavior.Stop;
+                    //animation.Completed += (sender, e) =>
+                    //{
+                    //    Close();
+                    //};
+                    //SourceScaleTransform.BeginAnimation(ScaleTransform.ScaleXProperty, animation);
+                    ManagerAnimation.AnimateTakingZeroTo(SourceScaleTransform, ScaleTransform.ScaleYProperty,
                         0.1d, SpanMiddle * 1.1d);
 
-                    OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, SourceSkewTransform, SkewTransform.AngleYProperty,
+                    ManagerAnimation.AnimateTakingZeroTo(SourceSkewTransform, SkewTransform.AngleYProperty,
                         -40d, SpanMiddle);
 
-                    OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, SourceRotateTransform, RotateTransform.AngleProperty,
+                    ManagerAnimation.AnimateTakingZeroTo(SourceRotateTransform, RotateTransform.AngleProperty,
                         50d, SpanMiddle);
                 }
                 else

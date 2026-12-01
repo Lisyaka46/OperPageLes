@@ -1,5 +1,4 @@
-﻿using OPLAPI.CORE.Animation;
-using OPLAPI.CORE.Interfaces;
+﻿using LibraryIEL.CORE.Animation;
 using System.Windows;
 using System.Windows.Media;
 
@@ -8,7 +7,7 @@ namespace OperPageLes.UI.UserElementsControl.Theme
     /// <summary>
     /// Логика взаимодействия для OPLThemeFile.xaml
     /// </summary>
-    public partial class OPLThemeFile : IEL.UserElementsControl.Base.IELContainerBase, IOPLAnimate
+    public partial class OPLThemeFile : LibraryIEL.UserElementsControl.Base.IELContainerBase
     {
         #region Properties
 
@@ -22,7 +21,7 @@ namespace OperPageLes.UI.UserElementsControl.Theme
                     (sender, e) =>
                     {
                         OPLThemeFile Element = (OPLThemeFile)sender;
-                        OPLAnimationManager.AnimateTakingZeroTo(Element.ManagerAnimation, Element.BorderActivateIndicator, WidthProperty,
+                        ManagerAnimation.AnimateTakingZeroTo(Element.BorderActivateIndicator, WidthProperty,
                             (bool)e.NewValue ? 10d : 0d, TimeSpan.FromMilliseconds(400));
                     }));
 
@@ -81,11 +80,6 @@ namespace OperPageLes.UI.UserElementsControl.Theme
         #endregion
 
         #endregion
-
-        /// <summary>
-        /// Объект менеджера анимационных настроек OPL
-        /// </summary>
-        public OPLAnimationManager? ManagerAnimation { get; set; }
 
         public OPLThemeFile()
         {

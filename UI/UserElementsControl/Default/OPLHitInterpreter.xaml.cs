@@ -1,23 +1,9 @@
-﻿using IEL.CORE.Enums;
-using Interpreter.Interfaces;
-using InterpreterCommand.Classes;
-using InterpreterCommand.Commands;
+﻿using LibraryIEL.CORE.Animation;
 using OPLAPI.OIEL.UserElementsControl.Interfaces;
-using OperPageLes.CORE.Enums;
-using OPLAPI.CORE.Animation;
-using OPLAPI.CORE.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using Color = System.Windows.Media.Color;
 
 namespace OperPageLes.UI.UserElementsControl.Default
@@ -25,7 +11,7 @@ namespace OperPageLes.UI.UserElementsControl.Default
     /// <summary>
     /// Логика взаимодействия для OPLHitInterpreter.xaml
     /// </summary>
-    public partial class OPLHitInterpreter : IEL.UserElementsControl.Base.IELContainerBase, IOPLAnimate
+    public partial class OPLHitInterpreter : LibraryIEL.UserElementsControl.Base.IELContainerBase
     {
         #region Hit
 
@@ -37,7 +23,7 @@ namespace OperPageLes.UI.UserElementsControl.Default
         /// <summary>
         /// Интерпретатор к командам которого реализуются подсказки к командам
         /// </summary>
-        private COMInterpreter<IOPERCommandViewer>? SourceConnectInterpreter;
+        //private COMInterpreter<ICommandViewer>? SourceConnectInterpreter;
 
         /// <summary>
         /// Элемент ввода команды
@@ -64,11 +50,6 @@ namespace OperPageLes.UI.UserElementsControl.Default
         /// </summary>
         private bool HidedHitPanel = false;
         #endregion
-
-        /// <summary>
-        /// Объект менеджера анимаций настроек OPL
-        /// </summary>
-        public OPLAnimationManager? ManagerAnimation { get; set; }
 
         /// <summary>
         /// Цвет используемый для выделения элемента
@@ -115,7 +96,7 @@ namespace OperPageLes.UI.UserElementsControl.Default
                 }
                 else
                 {
-                    OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, this, HeightProperty,
+                    ManagerAnimation.AnimateTakingZeroTo(this, HeightProperty,
                         10d, TimeSpan.FromMilliseconds(400d));
                     HeadHitPanelGrid.IsEnabled = false;
                     HidedHitPanel = true;
@@ -140,15 +121,15 @@ namespace OperPageLes.UI.UserElementsControl.Default
         /// Присоеденить интерпретатор команд к подсказкам команд
         /// </summary>
         /// <param name="SourceInterpreter">Присоеденяемый интерпретатор</param>
-        public void Connect(in COMInterpreter<IOPERCommandViewer> SourceInterpreter, in System.Windows.Controls.TextBox InputElement)
-        {
-            SourceConnectInterpreter = SourceInterpreter;
-            SourceInputElement?.KeyUp -= SourceInputElement_KeyUp;
-            SourceInputElement?.MouseUp -= SourceInputElement_MouseUp;
-            SourceInputElement = InputElement;
-            SourceInputElement.KeyUp += SourceInputElement_KeyUp;
-            SourceInputElement.MouseUp += SourceInputElement_MouseUp;
-        }
+        //public void Connect(in COMInterpreter<ICommandViewer> SourceInterpreter, in System.Windows.Controls.TextBox InputElement)
+        //{
+        //    SourceConnectInterpreter = SourceInterpreter;
+        //    SourceInputElement?.KeyUp -= SourceInputElement_KeyUp;
+        //    SourceInputElement?.MouseUp -= SourceInputElement_MouseUp;
+        //    SourceInputElement = InputElement;
+        //    SourceInputElement.KeyUp += SourceInputElement_KeyUp;
+        //    SourceInputElement.MouseUp += SourceInputElement_MouseUp;
+        //}
 
         /// <summary>
         /// Обновить состояние подсказок к командам
@@ -276,39 +257,39 @@ namespace OperPageLes.UI.UserElementsControl.Default
         /// <param name="SourceText">Обрабатываемый текст</param>
         public void UsingAllHintCommand(string SourceText)
         {
-            if (SourceConnectInterpreter == null)
-                throw new InvalidOperationException("Невозможно произвести использование подказки к командам не имея подключённого интерпретатора");
-            TimeSpan span = TimeSpan.FromMilliseconds(300d);
+            //if (SourceConnectInterpreter == null)
+            //    throw new InvalidOperationException("Невозможно произвести использование подказки к командам не имея подключённого интерпретатора");
+            //TimeSpan span = TimeSpan.FromMilliseconds(300d);
 
-            string CommandText = COMInterpreterBase.ReadNameCommand(SourceText);
-            string[] AllHintNames =
-                [.. SourceConnectInterpreter.CommandWhere((i) => i.Name.Contains(CommandText, StringComparison.CurrentCultureIgnoreCase)).Select((i) => i.Name)];
-            StackPanelAllHit.Children.Clear();
-            if (AllHintNames.Length == 0)
-            {
-                ChangeVisualHintCommand(HitStateEnum.Hidden);
-                return;
-            }
-            else
-            {
-                AllHintNames.Sort((x, y) =>
-                {
-                    if (x.Length == 0 && y.Length == 0) return 0;
-                    else if (x.Length == 0) return -1;
-                    else if (y.Length == 0) return 1;
-                    else return x.CompareTo(y);
-                });
-            }
-            Width = 0d;
-            Height = 0d;
-            foreach (string Name in AllHintNames)
-            {
-                TextBlock block = CreateHintBlock(Name);
-                StackPanelAllHit.Children.Add(block);
-                block.UpdateLayout();
-            }
-            ActiveIndexHitCommandInput = -1;
-            ChangeVisualHintCommand(HitStateEnum.VisibleMainCommands);
+            //string CommandText = .ReadNameCommand(SourceText);
+            //string[] AllHintNames =
+            //    [.. SourceConnectInterpreter.CommandWhere((i) => i.Name.Contains(CommandText, StringComparison.CurrentCultureIgnoreCase)).Select((i) => i.Name)];
+            //StackPanelAllHit.Children.Clear();
+            //if (AllHintNames.Length == 0)
+            //{
+            //    ChangeVisualHintCommand(HitStateEnum.Hidden);
+            //    return;
+            //}
+            //else
+            //{
+            //    AllHintNames.Sort((x, y) =>
+            //    {
+            //        if (x.Length == 0 && y.Length == 0) return 0;
+            //        else if (x.Length == 0) return -1;
+            //        else if (y.Length == 0) return 1;
+            //        else return x.CompareTo(y);
+            //    });
+            //}
+            //Width = 0d;
+            //Height = 0d;
+            //foreach (string Name in AllHintNames)
+            //{
+            //    TextBlock block = CreateHintBlock(Name);
+            //    StackPanelAllHit.Children.Add(block);
+            //    block.UpdateLayout();
+            //}
+            //ActiveIndexHitCommandInput = -1;
+            //ChangeVisualHintCommand(HitStateEnum.VisibleMainCommands);
         }
 
         /// <summary>
@@ -322,22 +303,16 @@ namespace OperPageLes.UI.UserElementsControl.Default
                 //if (StateHit == ConsoleHitStateEnum.Hidden) SetSelectNavigation(SelectNavigationPageConsoleEnum.None);
                 TimeSpan span = TimeSpan.FromMilliseconds(300d);
                 Canvas.SetZIndex(GridHintOneCommand, StateHit == HitStateEnum.VisibleOneCommand ? 1 : -1);
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, GridHintOneCommand, OpacityProperty,
+                ManagerAnimation.AnimateTakingZeroTo(GridHintOneCommand, OpacityProperty,
                     StateHit == HitStateEnum.VisibleOneCommand ? 1d : 0d, span);
 
                 Canvas.SetZIndex(StackPanelAllHit, StateHit == HitStateEnum.VisibleOneCommand ? -1 : 1);
-                if (ManagerAnimation != null)
-                    OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, IELHitScroll, OpacityProperty, StateHit == HitStateEnum.VisibleOneCommand ? 0d : 1d, span);
-                else
-                    IELHitScroll.Opacity = StateHit == HitStateEnum.VisibleOneCommand ? 0d : 1d;
+                ManagerAnimation.AnimateTakingZeroTo(IELHitScroll, OpacityProperty, StateHit == HitStateEnum.VisibleOneCommand ? 0d : 1d, span);
                 //if ((StateHit is HitStateEnum.VisibleOneCommand or HitStateEnum.Hidden) &&
                 //    IELHitScroll.IsVisibleScrollBar(IEL.CORE.Enums.ScrollOrientation.Vertical))
                 //    IELHitScroll.DiactivateVerticalScrollBar();
 
-                if (ManagerAnimation != null)
-                    OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, this, OpacityProperty, StateHit == HitStateEnum.Hidden ? 0d : 1d, span);
-                else
-                    Opacity = StateHit == HitStateEnum.Hidden ? 0d : 1d;
+                ManagerAnimation.AnimateTakingZeroTo(this, OpacityProperty, StateHit == HitStateEnum.Hidden ? 0d : 1d, span);
                 StateVisibleHit = StateHit;
             }
             if (StateHit == HitStateEnum.Hidden)
@@ -368,9 +343,9 @@ namespace OperPageLes.UI.UserElementsControl.Default
                 AnimateHeight += Padding.Top + Padding.Bottom + 8;
                 if (AnimateHeight > MaxHeight) AnimateHeight = MaxHeight;
             }
-            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, this, WidthProperty,
+            ManagerAnimation.AnimateTakingZeroTo(this, WidthProperty,
                 AnimateWidth + 15, span);
-            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, this, HeightProperty,
+            ManagerAnimation.AnimateTakingZeroTo(this, HeightProperty,
                 !HidedHitPanel ? AnimateHeight : 10d, span);
         }
 
@@ -380,25 +355,25 @@ namespace OperPageLes.UI.UserElementsControl.Default
         /// <param name="TextCommand">Константный текст поиска команды</param>
         public void UsingOneHitCommand(string TextCommand)
         {
-            CommandOPER<IOPERCommandViewer>? CommandHint = App.CurrentApp.Interpreter.ReadCommand(TextCommand, Interpreter.Classes.CommandLevel.LowLevel);
-            if (CommandHint == null)
-            {
-                ChangeVisualHintCommand(HitStateEnum.Hidden);
-                return;
-            }
-            string[] Parameters = [.. CommandHint.Parameters?.Select((i) => $"{i.Name}{(i.Absolutly ? string.Empty : "?")}") ?? []];
-            TextBlockHintCommand.Text = $"{CommandHint.Name}* {string.Join(", ", Parameters)}";
-            TextBlockHintCommand.UpdateLayout();
+            //CommandOPER<ICommandViewer>? CommandHint = App.CurrentApp.Interpreter.ReadCommand(TextCommand, Interpreter.Classes.CommandLevel.LowLevel);
+            //if (CommandHint == null)
+            //{
+            //    ChangeVisualHintCommand(HitStateEnum.Hidden);
+            //    return;
+            //}
+            //string[] Parameters = [.. CommandHint.Parameters?.Select((i) => $"{i.Name}{(i.Absolutly ? string.Empty : "?")}") ?? []];
+            //TextBlockHintCommand.Text = $"{CommandHint.Name}* {string.Join(", ", Parameters)}";
+            //TextBlockHintCommand.UpdateLayout();
 
-            TextBlockDescriptionHintCommand.ClearValue(WidthProperty);
-            TextBlockDescriptionHintCommand.Text = CommandHint.Description;
-            TextBlockDescriptionHintCommand.UpdateLayout();
-            TextBlockDescriptionHintCommand.Width = TextBlockHintCommand.ActualWidth < 100d ? 100d : TextBlockHintCommand.ActualWidth;
-            TextBlockDescriptionHintCommand.UpdateLayout();
+            //TextBlockDescriptionHintCommand.ClearValue(WidthProperty);
+            //TextBlockDescriptionHintCommand.Text = CommandHint.Description;
+            //TextBlockDescriptionHintCommand.UpdateLayout();
+            //TextBlockDescriptionHintCommand.Width = TextBlockHintCommand.ActualWidth < 100d ? 100d : TextBlockHintCommand.ActualWidth;
+            //TextBlockDescriptionHintCommand.UpdateLayout();
 
-            ChangeVisualHintCommand(HitStateEnum.VisibleOneCommand);
+            //ChangeVisualHintCommand(HitStateEnum.VisibleOneCommand);
 
-            AnimateHitPanelFromOneCommand();
+            //AnimateHitPanelFromOneCommand();
 
         }
 
@@ -407,20 +382,17 @@ namespace OperPageLes.UI.UserElementsControl.Default
         /// </summary>
         private void AnimateHitPanelFromOneCommand()
         {
-            if (ManagerAnimation != null)
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, this, WidthProperty, TextBlockDescriptionHintCommand.Width + 10d, TimeSpan.FromMilliseconds(300d));
-            else
-                Width = TextBlockDescriptionHintCommand.Width + 10d;
+            ManagerAnimation.AnimateTakingZeroTo(this, WidthProperty,
+                TextBlockDescriptionHintCommand.Width + 10d, TimeSpan.FromMilliseconds(300d));
             if (!HidedHitPanel)
             {
-                if (ManagerAnimation != null)
-                    OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, this, HeightProperty, TextBlockDescriptionHintCommand.ActualHeight + TextBlockHintCommand.ActualHeight + 8d, TimeSpan.FromMilliseconds(300d));
-                else
-                    Height = TextBlockDescriptionHintCommand.ActualHeight + TextBlockHintCommand.ActualHeight + 8d;
+                ManagerAnimation.AnimateTakingZeroTo(this, HeightProperty,
+                    TextBlockDescriptionHintCommand.ActualHeight + TextBlockHintCommand.ActualHeight + 8d, TimeSpan.FromMilliseconds(300d));
             }
             else
             {
-                OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, this, HeightProperty, 10d, TimeSpan.FromMilliseconds(400d));
+                ManagerAnimation.AnimateTakingZeroTo(this, HeightProperty,
+                    10d, TimeSpan.FromMilliseconds(400d));
             }
         }
 
@@ -464,7 +436,7 @@ namespace OperPageLes.UI.UserElementsControl.Default
         private void ChangeColorElementHitCommandMouseLeave(object sender, System.Windows.Input.MouseEventArgs e)
         {
             TextBlock Element = (TextBlock)sender;
-            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, e.Timestamp == 0 ? Element.Background : Element.Foreground,
+            ManagerAnimation.AnimateTakingZeroTo<SolidColorBrush, Color>((SolidColorBrush)(e.Timestamp == 0 ? Element.Background : Element.Foreground),
                 SolidColorBrush.ColorProperty, e.Timestamp == 0 ? Background.Default : Color.FromRgb(11, 43, 68),
                 TimeSpan.FromMilliseconds(120d));
         }
@@ -472,7 +444,7 @@ namespace OperPageLes.UI.UserElementsControl.Default
         private void ChangeColorElementHitCommandMouseEnter(object sender, System.Windows.Input.MouseEventArgs e)
         {
             TextBlock Element = (TextBlock)sender;
-            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, e.Timestamp == 0 ? Element.Background : Element.Foreground, 
+            ManagerAnimation.AnimateTakingZeroTo<SolidColorBrush, Color>((SolidColorBrush)(e.Timestamp == 0 ? Element.Background : Element.Foreground), 
                 SolidColorBrush.ColorProperty, e.Timestamp == 0 ? Background.Select : Color.FromRgb(168, 217, 255),
                 TimeSpan.FromMilliseconds(120d));
         }

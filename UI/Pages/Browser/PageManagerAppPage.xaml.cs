@@ -1,13 +1,11 @@
-﻿using IEL.UserElementsControl;
+﻿using LibraryIEL.CORE.Animation;
+using LibraryIEL.UserElementsControl;
 using OperPageLes.CORE.Objects;
 using OperPageLes.CORE.Struct;
 using OperPageLes.UI.Pages.ActionPanel.PageLabel;
 using OperPageLes.UI.Windows.Dialogs;
 using OPLAPI.CORE;
-using OPLAPI.CORE.Animation;
-using OPLAPI.CORE.Browser;
 using OPLAPI.OIEL.CORE.Browser;
-using OPLAPI.OIEL.CORE.Browser.Base;
 using OPLAPI.OIEL.UserElementsControl;
 using System.Collections.ObjectModel;
 using System.Windows;
@@ -28,16 +26,16 @@ namespace OperPageLes.UI.Pages.Browser
         /// <summary>
         /// Объект панели действий подключаемый к контенту страницы браузера OPL
         /// </summary>
-        public new IELPanelAction? SourcePanelAction
-        {
-            get => base.SourcePanelAction;
-            set
-            {
-                value?.EventClosingPanelAction += HandlerClosePanelAction;
-                base.SourcePanelAction?.EventClosingPanelAction -= HandlerClosePanelAction;
-                base.SourcePanelAction = value;
-            }
-        }
+        //public new IELPanelAction? SourcePanelAction
+        //{
+        //    get => base.SourcePanelAction;
+        //    set
+        //    {
+        //        value?.EventClosingPanelAction += HandlerClosePanelAction;
+        //        base.SourcePanelAction?.EventClosingPanelAction -= HandlerClosePanelAction;
+        //        base.SourcePanelAction = value;
+        //    }
+        //}
 
         /// <summary>
         /// Обработчик события закрытия панели действий
@@ -171,13 +169,13 @@ namespace OperPageLes.UI.Pages.Browser
 
             SctollViewerLabels.ClipToBounds = false;
             SctollViewerLabels.Content = StackPanelAllLabels;
-            MainGridContainer.MouseLeftButtonUp += (sender, e) =>
-            {
-                if (SourcePanelAction?.PanelActionActivate ?? false)
-                {
-                    SourcePanelAction.ClosePanelAction(IEL.CORE.Enums.PositionAnimActionPanel.CenterObject);
-                }
-            };
+            //MainGridContainer.MouseLeftButtonUp += (sender, e) =>
+            //{
+            //    if (SourcePanelAction?.PanelActionActivate ?? false)
+            //    {
+            //        SourcePanelAction.ClosePanelAction(LibraryIEL.CORE.Enums.PositionAnimActionPanel.CenterObject);
+            //    }
+            //};
 
             KeyDown += (sender, e) =>
             {
@@ -204,28 +202,28 @@ namespace OperPageLes.UI.Pages.Browser
             };
 
             #region PageLabelActionPanel
-            PageLabelActionPanel.IELButtonExecuteLabel.OnActivateMouseLeft += async (sender, e, Key) =>
-            {
-                await SelectLabelActionPanel.Activate();
-                App.GUIE_PanelAction.ClosePanelAction();
-            };
-            PageLabelActionPanel.IELButtonExecuteLabel.OnActivateMouseRight += async (sender, e, Key) =>
-            {
-                await SelectLabelActionPanel.Activate();
-            };
-            PageLabelActionPanel.IELButtonChangeLabel.OnActivateMouseLeft += async (sender, e, Key) =>
-            {
-                App.GUIE_PanelAction.ClosePanelAction();
-                new DialogGenLabel().ChangeLabel(SelectLabelActionPanel.Label);
-                SelectLabelActionPanel.UpdateVisualLabel();
-            };
-            PageLabelActionPanel.IELButtonRemoveLabel.OnActivateMouseLeft += async (sender, e, Key) =>
-            {
-                StackPanelAllLabels.Children.Remove(SelectLabelActionPanel.VisualELement);
-                SourceLabels.Remove(SelectLabelActionPanel);
-                App.GUIE_PanelAction.ClosePanelAction();
-                _SelectLabelActionPanel = null;
-            };
+            //PageLabelActionPanel.IELButtonExecuteLabel.BasicActivate += async (sender, e, Key) =>
+            //{
+            //    await SelectLabelActionPanel.Activate();
+            //    App.GUIE_PanelAction.ClosePanelAction();
+            //};
+            //PageLabelActionPanel.IELButtonExecuteLabel.AdditionalActivate += async (sender, e, Key) =>
+            //{
+            //    await SelectLabelActionPanel.Activate();
+            //};
+            //PageLabelActionPanel.IELButtonChangeLabel.BasicActivate += async (sender, e, Key) =>
+            //{
+            //    App.GUIE_PanelAction.ClosePanelAction();
+            //    new DialogGenLabel().ChangeLabel(SelectLabelActionPanel.Label);
+            //    SelectLabelActionPanel.UpdateVisualLabel();
+            //};
+            //PageLabelActionPanel.IELButtonRemoveLabel.BasicActivate += async (sender, e, Key) =>
+            //{
+            //    StackPanelAllLabels.Children.Remove(SelectLabelActionPanel.VisualELement);
+            //    SourceLabels.Remove(SelectLabelActionPanel);
+            //    App.GUIE_PanelAction.ClosePanelAction();
+            //    _SelectLabelActionPanel = null;
+            //};
             #endregion
         }
 
@@ -239,7 +237,6 @@ namespace OperPageLes.UI.Pages.Browser
             Label.VisualELement.Focusable = false;
             Label.VisualELement.Padding = new(3d);
             Label.VisualELement.VisualOrientationName = OrientationName.Up;
-            Label.VisualELement.ManagerAnimation = ManagerAnimation;
 
             Label.VisualELement.OnActivateMouseLeft += async (sender, e) =>
             {
@@ -253,7 +250,7 @@ namespace OperPageLes.UI.Pages.Browser
                 {
                     if (App.GUIE_PanelAction.PanelActionActivate)
                     {
-                        App.GUIE_PanelAction.ClosePanelAction(IEL.CORE.Enums.PositionAnimActionPanel.CenterObject);
+                        App.GUIE_PanelAction.ClosePanelAction(LibraryIEL.CORE.Enums.PositionAnimActionPanel.CenterObject);
                     }
                     LabelSelectPosition(sender, e);
                 }
@@ -285,10 +282,10 @@ namespace OperPageLes.UI.Pages.Browser
 
         private void SelectLabelElement(LabelAction SelectLabel)
         {
-            if (SourcePanelAction == null) return;
+            //if (SourcePanelAction == null) return;
             _SelectLabelActionPanel = SelectLabel;
-            SourcePanelAction.UsingPanelAction(MainGridContainer, PageLabelActionPanel,
-                Orientation: IEL.CORE.Enums.OrientationPositionCursor.RightUp, DependencePointOnSize: false);
+            //SourcePanelAction.UsingPanelAction(MainGridContainer, PageLabelActionPanel,
+            //    Orientation: LibraryIEL.CORE.Enums.OrientationPositionCursor.RightUp, DependencePointOnSize: false);
             PageLabelActionPanel.ChangeTextDescription(SelectLabel.Label.Description ?? "- Нет описания", true);
         }
 
@@ -322,19 +319,19 @@ namespace OperPageLes.UI.Pages.Browser
 
 
             Canvas.SetZIndex(SourceMoveLabel, 2);
-            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, SourceMoveLabel, OpacityProperty,
+            ManagerAnimation.AnimateTakingZeroTo(SourceMoveLabel, OpacityProperty,
                 0.8d, TimeSpan.FromMilliseconds(1500d));
-            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, RectangleSelectPosition, OpacityProperty,
+            ManagerAnimation.AnimateTakingZeroTo(RectangleSelectPosition, OpacityProperty,
                 1d, TimeSpan.FromMilliseconds(1500d));
-            if (ManagerAnimation != null)
+            if (ManagerAnimation.IsEnabled)
             {
-                DoubleAnimation animation = ManagerAnimation.GetCloneAnimationElementFromType<DoubleAnimation>();
-                animation.From = 0d;
-                animation.To = 7.5d;
-                animation.Duration = TimeSpan.FromSeconds(1d);
-                animation.EasingFunction = null;
-                animation.RepeatBehavior = RepeatBehavior.Forever;
-                RectangleSelectPosition.BeginAnimation(System.Windows.Shapes.Rectangle.StrokeDashOffsetProperty, animation);
+                //DoubleAnimation animation = ManagerAnimation.GetCloneAnimationElementFromType<DoubleAnimation>();
+                //animation.From = 0d;
+                //animation.To = 7.5d;
+                //animation.Duration = TimeSpan.FromSeconds(1d);
+                //animation.EasingFunction = null;
+                //animation.RepeatBehavior = RepeatBehavior.Forever;
+                //RectangleSelectPosition.BeginAnimation(System.Windows.Shapes.Rectangle.StrokeDashOffsetProperty, animation);
             }
         }
 
@@ -404,9 +401,9 @@ namespace OperPageLes.UI.Pages.Browser
             (SourceLabels[StartIndex], SourceLabels[NextIndex]) = (SourceLabels[NextIndex], SourceLabels[StartIndex]);
             Canvas.SetZIndex(SourceVisual, 0);
             SourceVisual.Margin = new(3d);
-            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, SourceVisual, OpacityProperty,
+            ManagerAnimation.AnimateTakingZeroTo(SourceVisual, OpacityProperty,
                 1d, TimeSpan.FromMilliseconds(600d));
-            OPLAnimationManager.AnimateTakingZeroTo(ManagerAnimation, RectangleSelectPosition, OpacityProperty,
+            ManagerAnimation.AnimateTakingZeroTo(RectangleSelectPosition, OpacityProperty,
                 0d, TimeSpan.FromMilliseconds(600d));
             RectangleSelectPosition.BeginAnimation(System.Windows.Shapes.Rectangle.StrokeDashOffsetProperty, null);
         }
